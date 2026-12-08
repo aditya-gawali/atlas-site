@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Logo from "./Logo";
 import ThemeSwitcher from "./ThemeSwitcher";
+import SearchDialog from "./SearchDialog";
 
 export default function Header() {
   return (
@@ -17,6 +18,7 @@ export default function Header() {
           >
             Topics
           </Link>
+          <SearchDialog />
           <ThemeSwitcher />
         </nav>
       </div>
