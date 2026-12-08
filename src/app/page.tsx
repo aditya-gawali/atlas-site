@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getPhases } from "@/lib/content";
 
 // Temporary page: proves the content loader works. Replaced by the real home page later.
@@ -15,7 +16,7 @@ export default function Home() {
           <ul className="mt-3 space-y-2">
             {p.days.map((d) => (
               <li key={d.slug} className="rounded-lg border border-line bg-surface p-3">
-                <strong>Day {d.number}: {d.title}</strong>
+                <Link className="font-semibold hover:text-accent" href={`/${p.slug}/${d.slug}/`}>Day {d.number}: {d.title}</Link>
                 <div className="text-sm text-muted">
                   {d.minutes} min read · {d.headings.length} sections · {d.cardCount} flashcards · {d.codeFileCount} code files
                 </div>
