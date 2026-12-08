@@ -1,0 +1,22 @@
+# Changelog
+
+All notable changes to this project are documented here.
+Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [SemVer](https://semver.org/).
+
+## [Unreleased]
+
+## [0.1.0]
+
+First release: an online reader for the Phase 2 (AI Primitives) notes, Days 1–4.
+
+### Added
+- Next.js + TypeScript + Tailwind scaffold with static export
+- Light, dark and sepia themes with four accent colours
+- Header with theme switcher and footer
+- Content pipeline: `npm run sync` and a Markdown loader (titles, goals, headings, read time)
+- Lesson reader: hero, breadcrumb, collapsible course menu, "On this page" table of contents, numbered figures, callouts, syntax highlighting, Mermaid diagrams, previous/next
+- Home page: hero, filter chips, day cards, learning path
+- Flashcards: flip deck with saved progress and mini quiz
+- Ctrl/⌘ + K full-text search
+- Reading-progress bar and "Mark as complete"
+- Custom 404 page, README and CONTRIBUTING guide
