@@ -1,26 +1,142 @@
 @import "tailwindcss";
 
+/* ---------- Theme tokens: light (default :root), dark, sepia ---------- */
 :root {
+  color-scheme: light;
   --background: #ffffff;
-  --foreground: #171717;
+  --surface: #f7f7fa;
+  --surface-sunken: #f0f0f5;
+  --surface-raised: #ffffff;
+  --band: #f5f3fb;
+  --band-border: #e7e3f5;
+  --glass: rgba(255, 255, 255, 0.92);
+  --text: #15171c;
+  --text-2: #474c5a;
+  --text-muted: #636878;
+  --accent: #5b3cc4;
+  --accent-strong: #43289e;
+  --accent-soft: #efebfc;
+  --accent-border: #d9d0f5;
+  --secondary: #f2662b;
+  --secondary-text: #b4441a;
+  --secondary-soft: #fef1e9;
+  --border: #e3e4eb;
+  --border-strong: #c9ccd7;
+  --link: #5b3cc4;
+  --selection: #dcd3fa;
+  --success: #1c8a52;
+  --info: #2c5fd1;
+  --warn: #b7791f;
 }
 
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0e1016;
+  --surface: #161922;
+  --surface-sunken: #1b1f2a;
+  --surface-raised: #13161e;
+  --band: #131525;
+  --band-border: #252942;
+  --glass: rgba(14, 16, 22, 0.9);
+  --text: #e9ebf1;
+  --text-2: #b8bdcb;
+  --text-muted: #8d93a5;
+  --accent: #8f78f2;
+  --accent-strong: #b7a8ff;
+  --accent-soft: #211c38;
+  --accent-border: #3b3268;
+  --secondary: #dd6230;
+  --secondary-text: #ffa27a;
+  --secondary-soft: #2a1b13;
+  --border: #2a2e3d;
+  --border-strong: #3b4053;
+  --link: #a996ff;
+  --selection: #3b3170;
+  --success: #4fd08a;
+  --info: #7aa2ff;
+  --warn: #f0b95a;
+}
+
+[data-theme="sepia"] {
+  color-scheme: light;
+  --background: #f6efe1;
+  --surface: #efe6d4;
+  --surface-sunken: #e9dec8;
+  --surface-raised: #fbf6ec;
+  --band: #f0e7d5;
+  --band-border: #e2d5bc;
+  --glass: rgba(246, 239, 225, 0.94);
+  --text: #2d251a;
+  --text-2: #54483a;
+  --text-muted: #776a57;
+  --accent: #5a3da8;
+  --accent-strong: #43298a;
+  --accent-soft: #ece2ea;
+  --accent-border: #d8c8d9;
+  --secondary: #d3582a;
+  --secondary-text: #9c3f17;
+  --secondary-soft: #f5e3d1;
+  --border: #e0d3ba;
+  --border-strong: #ccbb9c;
+  --link: #5a3da8;
+  --selection: #e4d3b4;
+}
+
+/* Accent colour overrides (set via data-accent on <html>) */
+[data-accent="teal"] { --accent: #0f9d8a; --accent-strong: #0b7d6e; --accent-soft: #e2f6f2; --accent-border: #b5e3db; --link: #0f9d8a; }
+[data-theme="dark"][data-accent="teal"] { --accent: #3fd0bb; --accent-strong: #7be8d8; --accent-soft: #12302c; --accent-border: #1f5a52; --link: #5fe0cc; }
+[data-accent="blue"] { --accent: #2c6bed; --accent-strong: #1f4fb8; --accent-soft: #e6eefe; --accent-border: #bcd0fa; --link: #2c6bed; }
+[data-theme="dark"][data-accent="blue"] { --accent: #6e9bff; --accent-strong: #a3c0ff; --accent-soft: #141f3a; --accent-border: #2a427a; --link: #8fb1ff; }
+[data-accent="rose"] { --accent: #d63a6a; --accent-strong: #a82a52; --accent-soft: #fde8ef; --accent-border: #f5bccd; --link: #d63a6a; }
+[data-theme="dark"][data-accent="rose"] { --accent: #ff7fa5; --accent-strong: #ffa9c3; --accent-soft: #35141f; --accent-border: #6b2a40; --link: #ff95b4; }
+
+/* ---------- Tailwind token bridge ---------- */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--background);
+  --color-surface: var(--surface);
+  --color-sunken: var(--surface-sunken);
+  --color-raised: var(--surface-raised);
+  --color-band: var(--band);
+  --color-band-border: var(--band-border);
+  --color-fg: var(--text);
+  --color-fg-2: var(--text-2);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-border: var(--accent-border);
+  --color-secondary: var(--secondary);
+  --color-secondary-soft: var(--secondary-soft);
+  --color-secondary-text: var(--secondary-text);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --font-sans: var(--font-plex-sans), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "Cascadia Code", Consolas, monospace;
+  --font-display: var(--font-display), Georgia, "Times New Roman", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* ---------- Base ---------- */
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 body {
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+::selection { background: var(--selection); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+/* Subtle grid backdrop used in hero areas */
+.bg-grid {
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at top, black 20%, transparent 70%);
+}
+
+@media print {
+  header, footer, .no-print { display: none !important; }
 }
