@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
+import { useCompleted } from "@/lib/progress";
 
 interface NavDay {
   slug: string;
@@ -26,6 +27,7 @@ export default function ReaderShell({
   children: ReactNode;
 }) {
   const [open, setOpen] = useState(true);
+  const completed = useCompleted();
 
   useEffect(() => {
     // Restore the saved choice after hydration (default: open on wide screens only).
@@ -83,7 +85,10 @@ export default function ReaderShell({
                     }`}
                   >
                     <span className="font-mono text-xs text-muted">{String(d.number).padStart(2, "0")}</span>
-                    <span>{d.title}</span>
+                    <span className="flex-1">{d.title}</span>
+                    {completed.includes(`${phaseSlug}/${d.slug}`) && (
+                      <span className="text-[var(--success)]" title="Completed" aria-label="Completed">✓</span>
+                    )}
                   </Link>
                 </li>
               ))}

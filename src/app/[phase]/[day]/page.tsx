@@ -6,6 +6,8 @@ import Markdown, { prepareMarkdown } from "@/components/Markdown";
 import CodeFiles from "@/components/CodeFiles";
 import ReaderShell from "@/components/ReaderShell";
 import Toc from "@/components/Toc";
+import ReadingProgress from "@/components/ReadingProgress";
+import CompleteButton from "@/components/CompleteButton";
 
 export const dynamicParams = false;
 
@@ -49,6 +51,7 @@ export default async function DayPage({ params }: PageProps<"/[phase]/[day]">) {
       activeSlug={daySlug}
       breadcrumb={breadcrumb}
     >
+      <ReadingProgress />
       <div className="grid gap-10 xl:grid-cols-[minmax(0,1fr)_14rem]">
         <article className="min-w-0">
           {/* Hero */}
@@ -78,6 +81,7 @@ export default async function DayPage({ params }: PageProps<"/[phase]/[day]">) {
                 )}
                 {meta.codeFileCount > 0 && <span className="rounded-full border border-line bg-raised px-3 py-1 text-fg-2">{meta.codeFileCount} code files</span>}
                 <span className="rounded-full border border-line bg-raised px-3 py-1 text-fg-2">Beginner friendly</span>
+                <CompleteButton id={`${phase.slug}/${daySlug}`} />
               </div>
             </div>
           </header>

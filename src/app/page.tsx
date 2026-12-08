@@ -20,6 +20,7 @@ export default function Home() {
 
   const items: DayCardData[] = phases.flatMap((p) =>
     p.days.map((d) => ({
+      id: `${p.slug}/${d.slug}`,
       href: `/${p.slug}/${d.slug}/`,
       number: d.number,
       title: d.title,

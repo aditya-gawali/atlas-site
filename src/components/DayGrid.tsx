@@ -2,8 +2,11 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { useCompleted } from "@/lib/progress";
 
 export interface DayCardData {
+  /** progress id: "<phase>/<day>" */
+  id: string;
   href: string;
   number: number;
   title: string;
@@ -19,6 +22,7 @@ export interface DayCardData {
 export default function DayGrid({ items }: { items: DayCardData[] }) {
   const categories = ["All", ...Array.from(new Set(items.map((i) => i.category)))];
   const [active, setActive] = useState("All");
+  const completed = useCompleted();
   const shown = active === "All" ? items : items.filter((i) => i.category === active);
 
   return (
@@ -50,7 +54,10 @@ export default function DayGrid({ items }: { items: DayCardData[] }) {
           >
             <div className="flex items-center justify-between text-xs">
               <span className="rounded-full bg-accent-soft px-2.5 py-1 font-semibold text-accent-strong">{d.category}</span>
-              <span className="font-mono text-muted">Day {String(d.number).padStart(2, "0")}</span>
+              <span className="font-mono text-muted">
+                {completed.includes(d.id) && <span className="mr-2 text-[var(--success)]">✓ Done</span>}
+                Day {String(d.number).padStart(2, "0")}
+              </span>
             </div>
             <h3 className="mt-4 font-display text-2xl font-semibold leading-snug">{d.title}</h3>
             <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-fg-2">{d.goal}</p>
