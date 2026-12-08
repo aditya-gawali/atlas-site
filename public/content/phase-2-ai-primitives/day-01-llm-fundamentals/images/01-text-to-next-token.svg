@@ -48,8 +48,8 @@
     <text x="80" y="160">Raw string</text>
     <text x="225" y="160">Split into pieces</text>
     <text x="370" y="160">Each piece = a number</text>
-    <text x="515" y="160">Number = meaning vector</text>
-    <text x="660" y="160">Tokens "look at" each other</text>
+    <text x="515" y="160">Meaning as numbers</text>
+    <text x="660" y="160">Tokens share info</text>
     <text x="812" y="160">Score for every token</text>
   </g>
 
