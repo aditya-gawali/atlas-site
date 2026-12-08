@@ -71,7 +71,11 @@ export default async function DayPage({ params }: PageProps<"/[phase]/[day]">) {
               <div className="mt-6 flex flex-wrap gap-2 text-xs font-medium">
                 <span className="rounded-full bg-secondary-soft px-3 py-1 text-secondary-text">{meta.minutes} min read</span>
                 <span className="rounded-full bg-accent-soft px-3 py-1 text-accent-strong">{meta.headings.filter((h) => h.level === 2).length} sections</span>
-                {meta.cardCount > 0 && <span className="rounded-full border border-line bg-raised px-3 py-1 text-fg-2">{meta.cardCount} flashcards</span>}
+                {meta.cardCount > 0 && (
+                  <Link href={`/${phase.slug}/${daySlug}/flashcards/`} className="rounded-full border border-accent-border bg-raised px-3 py-1 text-accent-strong hover:bg-accent-soft">
+                    {meta.cardCount} flashcards →
+                  </Link>
+                )}
                 {meta.codeFileCount > 0 && <span className="rounded-full border border-line bg-raised px-3 py-1 text-fg-2">{meta.codeFileCount} code files</span>}
                 <span className="rounded-full border border-line bg-raised px-3 py-1 text-fg-2">Beginner friendly</span>
               </div>
@@ -81,6 +85,18 @@ export default async function DayPage({ params }: PageProps<"/[phase]/[day]">) {
           <div className="mt-10">
             <Markdown source={source} />
             <CodeFiles files={page.codeFiles} />
+            {meta.cardCount > 0 && (
+              <Link
+                href={`/${phase.slug}/${daySlug}/flashcards/`}
+                className="mt-16 flex items-center justify-between rounded-2xl border border-accent-border bg-accent-soft p-6 hover:border-accent no-print"
+              >
+                <span>
+                  <span className="block font-display text-2xl font-semibold">Test yourself</span>
+                  <span className="mt-1 block text-sm text-fg-2">Practise today&apos;s {meta.cardCount} flashcards and the mini quiz.</span>
+                </span>
+                <span aria-hidden className="text-2xl text-accent-strong">→</span>
+              </Link>
+            )}
           </div>
 
           {/* Prev / next */}
