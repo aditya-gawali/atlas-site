@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="900" height="420" fill="#f8fafc"/>
+  <text x="450" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Project 1 - Multimodal AI Assistant: architecture</text>
+
+  <g font-size="14" text-anchor="middle">
+    <!-- UI -->
+    <rect x="30" y="60" width="200" height="300" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="130" y="88" font-size="16" font-weight="700" fill="#1e3a8a">CLI / UI</text>
+    <text x="130" y="120" fill="#1e3a8a">type a question</text>
+    <text x="130" y="145" fill="#1e3a8a">/image path question</text>
+    <text x="130" y="170" fill="#1e3a8a">/model fast|balanced|smart</text>
+    <text x="130" y="195" fill="#1e3a8a">/summarize</text>
+    <text x="130" y="220" fill="#1e3a8a">/usage</text>
+    <text x="130" y="245" fill="#1e3a8a">/reset</text>
+    <text x="130" y="330" font-size="13" fill="#1e3a8a">prints answer + tokens + $</text>
+
+    <!-- Assistant core -->
+    <rect x="290" y="60" width="330" height="300" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="455" y="88" font-size="16" font-weight="700" fill="#4c1d95">Assistant core (assistant.ts)</text>
+
+    <rect x="310" y="105" width="290" height="46" rx="8" fill="#fff" stroke="#7c3aed"/>
+    <text x="455" y="133" fill="#4c1d95">Conversation history  (Day 3)</text>
+    <rect x="310" y="161" width="290" height="46" rx="8" fill="#fff" stroke="#7c3aed"/>
+    <text x="455" y="189" fill="#4c1d95">Prompt templates + system prompt  (Day 2)</text>
+    <rect x="310" y="217" width="290" height="46" rx="8" fill="#fff" stroke="#7c3aed"/>
+    <text x="455" y="245" fill="#4c1d95">Image loader (base64 content block)</text>
+    <rect x="310" y="273" width="290" height="46" rx="8" fill="#fff" stroke="#7c3aed"/>
+    <text x="455" y="301" fill="#4c1d95">Model switcher + summarizer</text>
+
+    <!-- LLM -->
+    <rect x="680" y="60" width="190" height="140" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="775" y="88" font-size="16" font-weight="700" fill="#14532d">LLM API</text>
+    <text x="775" y="118" fill="#14532d">fast (small)</text>
+    <text x="775" y="140" fill="#14532d">balanced (medium)</text>
+    <text x="775" y="162" fill="#14532d">smart (large)</text>
+    <text x="775" y="186" font-size="12.5" fill="#14532d">(Day 1 SDK call)</text>
+
+    <!-- usage tracker -->
+    <rect x="680" y="230" width="190" height="130" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="775" y="258" font-size="16" font-weight="700" fill="#78350f">Usage + cost</text>
+    <text x="775" y="285" fill="#78350f">input / output tokens</text>
+    <text x="775" y="307" fill="#78350f">x price per 1M tokens</text>
+    <text x="775" y="329" fill="#78350f">= estimated $ per call</text>
+    <text x="775" y="350" font-size="12.5" fill="#78350f">+ running session total</text>
+  </g>
+
+  <g stroke="#475569" stroke-width="2.5" marker-end="url(#a)" fill="none">
+    <line x1="232" y1="150" x2="288" y2="150"/>
+    <line x1="622" y1="130" x2="678" y2="130"/>
+    <path d="M775,202 L775,228"/>
+    <path d="M678,300 L622,300" marker-end="url(#a)" stroke-dasharray="0"/>
+    <path d="M290,340 L232,340"/>
+  </g>
+  <text x="450" y="395" text-anchor="middle" font-size="13" fill="#475569">Request: UI -&gt; core builds messages -&gt; LLM.   Response: LLM -&gt; usage tracker -&gt; core -&gt; UI.</text>
+</svg>

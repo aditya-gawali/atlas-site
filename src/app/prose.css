@@ -1,0 +1,76 @@
+/* Reading typography for rendered notes (.prose-atlas) */
+.prose-atlas { font-size: 1.0625rem; line-height: 1.8; color: var(--text-2); }
+.prose-atlas > * + * { margin-top: 1.25rem; }
+
+.prose-atlas h2 {
+  font-family: var(--font-display);
+  font-size: 2rem; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em;
+  color: var(--text);
+  margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--border);
+}
+.prose-atlas h3 { font-size: 1.2rem; font-weight: 600; color: var(--text); margin-top: 2.25rem; }
+.prose-atlas h4 { font-weight: 600; color: var(--text); margin-top: 1.5rem; }
+.prose-atlas strong { color: var(--text); font-weight: 600; }
+.prose-atlas a { color: var(--link); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--link) 40%, transparent); text-underline-offset: 3px; }
+.prose-atlas a:hover { text-decoration-color: currentColor; }
+.prose-atlas hr { border: 0; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+
+.prose-atlas ul, .prose-atlas ol { padding-left: 1.4rem; }
+.prose-atlas ul { list-style: disc; }
+.prose-atlas ol { list-style: decimal; }
+.prose-atlas li { margin: 0.35rem 0; padding-left: 0.2rem; }
+.prose-atlas li::marker { color: var(--accent); }
+.prose-atlas li > ul, .prose-atlas li > ol { margin-top: 0.35rem; }
+.prose-atlas input[type="checkbox"] { margin-right: 0.5rem; accent-color: var(--accent); }
+.prose-atlas ul:has(> li > input[type="checkbox"]) { list-style: none; padding-left: 0.2rem; }
+
+/* inline code */
+.prose-atlas :not(pre) > code {
+  font-family: var(--font-mono); font-size: 0.86em;
+  background: var(--surface-sunken); color: var(--text);
+  border: 1px solid var(--border); border-radius: 6px; padding: 0.12em 0.4em;
+}
+
+/* code blocks (rehype-pretty-code + shiki dual themes) */
+.prose-atlas figure[data-rehype-pretty-code-figure] { margin: 1.5rem 0; }
+.prose-atlas pre, .code-block pre {
+  font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.65;
+  overflow-x: auto; padding: 1rem 1.1rem;
+  background: var(--surface-sunken) !important; border: 1px solid var(--border); border-radius: 12px;
+}
+.code-block pre { border: 0; border-radius: 0; margin: 0; }
+.prose-atlas pre code { background: none; border: 0; padding: 0; font-size: inherit; display: grid; }
+:is(.prose-atlas figure[data-rehype-pretty-code-figure], .code-block) span { color: var(--shiki-light) !important; }
+[data-theme="dark"] :is(.prose-atlas figure[data-rehype-pretty-code-figure], .code-block) span { color: var(--shiki-dark) !important; }
+
+/* tables */
+.prose-atlas .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+.prose-atlas table { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.55; }
+.prose-atlas th { text-align: left; background: var(--surface); color: var(--text); font-weight: 600; }
+.prose-atlas th, .prose-atlas td { padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+.prose-atlas tr:last-child td { border-bottom: 0; }
+
+/* numbered figures */
+.prose-atlas figure.fig { margin: 2.25rem 0; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); overflow: hidden; }
+.prose-atlas figure.fig img { display: block; width: 100%; height: auto; background: #f8fafc; }
+.prose-atlas figcaption { padding: 0.85rem 1.1rem; font-size: 0.9rem; line-height: 1.5; color: var(--text-2); border-top: 1px solid var(--border); }
+.prose-atlas .fig-label {
+  display: inline-block; margin-right: 0.6rem; padding: 0.05rem 0.5rem; border-radius: 6px;
+  background: var(--accent-soft); color: var(--accent-strong);
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+}
+
+/* callouts (blockquotes) */
+.prose-atlas blockquote.callout {
+  border: 1px solid var(--border); border-left-width: 4px; border-radius: 12px;
+  padding: 0.9rem 1.2rem; background: var(--surface); color: var(--text-2);
+}
+.prose-atlas blockquote.callout > * + * { margin-top: 0.6rem; }
+.prose-atlas blockquote.callout-tip { border-left-color: var(--accent); background: var(--accent-soft); }
+.prose-atlas blockquote.callout-warn { border-left-color: var(--secondary); background: var(--secondary-soft); }
+.prose-atlas blockquote.callout-note { border-left-color: var(--info); }
+.prose-atlas blockquote.callout-quote { border-left-color: var(--border-strong); font-style: normal; }
+
+.prose-atlas details { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); padding: 0.75rem 1rem; }
+.prose-atlas details > summary { cursor: pointer; font-weight: 600; color: var(--text); }
+.prose-atlas details[open] > summary { margin-bottom: 0.6rem; }

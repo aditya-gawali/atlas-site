@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="800" height="430" fill="#f8fafc"/>
+  <text x="400" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Anatomy of a well-structured prompt</text>
+
+  <g font-size="14">
+    <rect x="30" y="50" width="150" height="48" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="105" y="79" text-anchor="middle" font-weight="700" fill="#4c1d95">1. ROLE</text>
+    <text x="200" y="79" fill="#334155">"You are a senior support analyst."</text>
+
+    <rect x="30" y="108" width="150" height="48" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="105" y="137" text-anchor="middle" font-weight="700" fill="#1e3a8a">2. TASK</text>
+    <text x="200" y="137" fill="#334155">"Extract sentiment and key issues."</text>
+
+    <rect x="30" y="166" width="150" height="48" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="105" y="195" text-anchor="middle" font-weight="700" fill="#14532d">3. CONTEXT</text>
+    <text x="200" y="195" fill="#334155">"Product: wireless earbuds. Audience: PM."</text>
+
+    <rect x="30" y="224" width="150" height="48" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="105" y="253" text-anchor="middle" font-weight="700" fill="#78350f">4. CONSTRAINTS</text>
+    <text x="200" y="253" fill="#334155">"Max 3 issues. Don't guess. Say 'unknown'."</text>
+
+    <rect x="30" y="282" width="150" height="48" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+    <text x="105" y="311" text-anchor="middle" font-weight="700" fill="#7f1d1d">5. EXAMPLES</text>
+    <text x="200" y="311" fill="#334155">Input -&gt; ideal output (1-3 pairs)</text>
+
+    <rect x="30" y="340" width="150" height="48" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+    <text x="105" y="369" text-anchor="middle" font-weight="700" fill="#0c4a6e">6. FORMAT</text>
+    <text x="200" y="369" fill="#334155">{"sentiment": "...", "issues": [...]}</text>
+  </g>
+
+  <rect x="30" y="396" width="740" height="24" rx="8" fill="#fef9c3" stroke="#ca8a04"/>
+  <text x="400" y="413" text-anchor="middle" font-size="13" fill="#713f12">Tip: put variable data (the review text) inside delimiters like &lt;review&gt;...&lt;/review&gt;</text>
+</svg>

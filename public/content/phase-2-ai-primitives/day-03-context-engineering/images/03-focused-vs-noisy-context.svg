@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="900" height="330" fill="#f8fafc"/>
+  <text x="450" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Why irrelevant context hurts answers</text>
+
+  <!-- left panel -->
+  <rect x="20" y="50" width="420" height="255" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="230" y="78" text-anchor="middle" font-size="17" font-weight="700" fill="#14532d">Focused context</text>
+  <text x="230" y="98" text-anchor="middle" font-size="13" fill="#14532d">4 relevant chunks</text>
+  <g fill="#16a34a">
+    <rect x="70" y="115" width="60" height="40" rx="6"/><rect x="145" y="115" width="60" height="40" rx="6"/>
+    <rect x="220" y="115" width="60" height="40" rx="6"/><rect x="295" y="115" width="60" height="40" rx="6"/>
+  </g>
+  <text x="230" y="185" text-anchor="middle" font-size="22" fill="#475569">&#8595;</text>
+  <rect x="150" y="195" width="160" height="40" rx="10" fill="#fff" stroke="#16a34a" stroke-width="2"/>
+  <text x="230" y="220" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">LLM</text>
+  <text x="230" y="262" text-anchor="middle" font-size="15" font-weight="700" fill="#16a34a">Precise, grounded answer</text>
+  <text x="230" y="284" text-anchor="middle" font-size="13" fill="#14532d">cheaper + faster</text>
+
+  <!-- right panel -->
+  <rect x="460" y="50" width="420" height="255" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="670" y="78" text-anchor="middle" font-size="17" font-weight="700" fill="#7f1d1d">Noisy context</text>
+  <text x="670" y="98" text-anchor="middle" font-size="13" fill="#7f1d1d">same 4 relevant + 12 irrelevant</text>
+  <g fill="#16a34a">
+    <rect x="485" y="115" width="38" height="26" rx="4"/><rect x="605" y="141" width="38" height="26" rx="4"/>
+    <rect x="725" y="115" width="38" height="26" rx="4"/><rect x="800" y="141" width="38" height="26" rx="4"/>
+  </g>
+  <g fill="#94a3b8">
+    <rect x="525" y="115" width="38" height="26" rx="4"/><rect x="565" y="115" width="38" height="26" rx="4"/>
+    <rect x="605" y="115" width="38" height="26" rx="4"/><rect x="645" y="115" width="38" height="26" rx="4"/>
+    <rect x="685" y="115" width="38" height="26" rx="4"/><rect x="765" y="115" width="38" height="26" rx="4"/>
+    <rect x="485" y="141" width="38" height="26" rx="4"/><rect x="525" y="141" width="38" height="26" rx="4"/>
+    <rect x="565" y="141" width="38" height="26" rx="4"/><rect x="645" y="141" width="38" height="26" rx="4"/>
+    <rect x="685" y="141" width="38" height="26" rx="4"/><rect x="725" y="141" width="38" height="26" rx="4"/>
+    <rect x="765" y="141" width="38" height="26" rx="4"/>
+  </g>
+  <text x="670" y="190" text-anchor="middle" font-size="22" fill="#475569">&#8595;</text>
+  <rect x="590" y="198" width="160" height="40" rx="10" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+  <text x="670" y="223" text-anchor="middle" font-size="14" font-weight="700" fill="#7f1d1d">LLM</text>
+  <text x="670" y="262" text-anchor="middle" font-size="15" font-weight="700" fill="#dc2626">Distracted, vague or wrong</text>
+  <text x="670" y="284" text-anchor="middle" font-size="13" fill="#7f1d1d">costlier + slower</text>
+
+  <text x="450" y="322" text-anchor="middle" font-size="12.5" fill="#475569">green = relevant to the question, gray = irrelevant</text>
+</svg>
