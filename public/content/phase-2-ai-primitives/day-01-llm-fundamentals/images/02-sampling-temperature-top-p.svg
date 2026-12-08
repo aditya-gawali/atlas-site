@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="900" height="340" fill="#f8fafc"/>
+  <text x="450" y="28" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Prompt: "The cat sat on the ___"  -  how settings reshape the choices</text>
+
+  <!-- Panel titles -->
+  <g font-size="15" font-weight="700" text-anchor="middle">
+    <text x="150" y="62" fill="#1e3a8a">Low temperature (0.2)</text>
+    <text x="440" y="62" fill="#7f1d1d">High temperature (1.5)</text>
+    <text x="730" y="62" fill="#14532d">top-p = 0.9</text>
+  </g>
+  <g font-size="12.5" text-anchor="middle" fill="#475569">
+    <text x="150" y="80">peaky: almost always "mat"</text>
+    <text x="440" y="80">flat: surprising words possible</text>
+    <text x="730" y="80">keep only the top 90% of probability</text>
+  </g>
+
+  <!-- baselines -->
+  <g stroke="#94a3b8" stroke-width="2">
+    <line x1="20" y1="250" x2="285" y2="250"/>
+    <line x1="310" y1="250" x2="575" y2="250"/>
+    <line x1="600" y1="250" x2="865" y2="250"/>
+  </g>
+
+  <!-- Panel 1 low temp -->
+  <g fill="#2563eb">
+    <rect x="35" y="114" width="38" height="136"/>
+    <rect x="87" y="229.6" width="38" height="20.4"/>
+    <rect x="139" y="241.5" width="38" height="8.5"/>
+    <rect x="191" y="246.6" width="38" height="3.4"/>
+    <rect x="243" y="248.3" width="38" height="1.7"/>
+  </g>
+  <g font-size="12" text-anchor="middle" fill="#0f172a">
+    <text x="54" y="108">80%</text><text x="106" y="224">12%</text><text x="158" y="236">5%</text>
+    <text x="210" y="241">2%</text><text x="262" y="243">1%</text>
+  </g>
+
+  <!-- Panel 2 high temp -->
+  <g fill="#dc2626">
+    <rect x="325" y="192.2" width="38" height="57.8"/>
+    <rect x="377" y="205.8" width="38" height="44.2"/>
+    <rect x="429" y="216" width="38" height="34"/>
+    <rect x="481" y="229.6" width="38" height="20.4"/>
+    <rect x="533" y="236.4" width="38" height="13.6"/>
+  </g>
+  <g font-size="12" text-anchor="middle" fill="#0f172a">
+    <text x="344" y="186">34%</text><text x="396" y="200">26%</text><text x="448" y="210">20%</text>
+    <text x="500" y="224">12%</text><text x="552" y="231">8%</text>
+  </g>
+
+  <!-- Panel 3 top-p -->
+  <g fill="#16a34a">
+    <rect x="615" y="156.5" width="38" height="93.5"/>
+    <rect x="667" y="207.5" width="38" height="42.5"/>
+    <rect x="719" y="229.6" width="38" height="20.4"/>
+  </g>
+  <g fill="#cbd5e1">
+    <rect x="771" y="241.5" width="38" height="8.5"/>
+    <rect x="823" y="244.9" width="38" height="5.1"/>
+  </g>
+  <g font-size="12" text-anchor="middle" fill="#0f172a">
+    <text x="634" y="150">55%</text><text x="686" y="202">25%</text><text x="738" y="224">12%</text>
+    <text x="790" y="236" fill="#64748b">5% cut</text><text x="842" y="239" fill="#64748b">3% cut</text>
+  </g>
+
+  <!-- token labels (same for each panel) -->
+  <g font-size="13" text-anchor="middle" fill="#334155">
+    <text x="54" y="270">mat</text><text x="106" y="270">sofa</text><text x="158" y="270">roof</text><text x="210" y="270">moon</text><text x="262" y="270">car</text>
+    <text x="344" y="270">mat</text><text x="396" y="270">sofa</text><text x="448" y="270">roof</text><text x="500" y="270">moon</text><text x="552" y="270">car</text>
+    <text x="634" y="270">mat</text><text x="686" y="270">sofa</text><text x="738" y="270">roof</text><text x="790" y="270">moon</text><text x="842" y="270">car</text>
+  </g>
+
+  <rect x="20" y="290" width="860" height="38" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="450" y="314" text-anchor="middle" font-size="14" fill="#713f12">Low temp = predictable and consistent  |  High temp = creative but riskier  |  top-p = ignore the unlikely tail</text>
+</svg>

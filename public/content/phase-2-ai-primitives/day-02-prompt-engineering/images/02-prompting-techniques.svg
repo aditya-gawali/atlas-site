@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="900" height="380" fill="#f8fafc"/>
+  <text x="450" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Three core prompting techniques</text>
+
+  <!-- zero-shot -->
+  <rect x="20" y="50" width="280" height="270" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="160" y="78" text-anchor="middle" font-size="17" font-weight="700" fill="#1e3a8a">Zero-shot</text>
+  <text x="160" y="98" text-anchor="middle" font-size="13" fill="#1e3a8a">Just ask - no examples</text>
+  <rect x="35" y="112" width="250" height="90" rx="8" fill="#fff" stroke="#93c5fd"/>
+  <text x="45" y="134" font-size="13" fill="#0f172a">Classify the review as</text>
+  <text x="45" y="152" font-size="13" fill="#0f172a">positive/negative:</text>
+  <text x="45" y="170" font-size="13" fill="#0f172a">"Battery dies in 2 hours."</text>
+  <text x="45" y="190" font-size="13" font-weight="700" fill="#16a34a">-&gt; negative</text>
+  <text x="160" y="228" text-anchor="middle" font-size="13" fill="#1e3a8a">+ fast, cheap, simple</text>
+  <text x="160" y="248" text-anchor="middle" font-size="13" fill="#1e3a8a">- format may vary</text>
+  <text x="160" y="268" text-anchor="middle" font-size="13" fill="#1e3a8a">Use for: easy, common tasks</text>
+
+  <!-- few-shot -->
+  <rect x="310" y="50" width="280" height="270" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="450" y="78" text-anchor="middle" font-size="17" font-weight="700" fill="#14532d">Few-shot</text>
+  <text x="450" y="98" text-anchor="middle" font-size="13" fill="#14532d">Show 2-5 examples first</text>
+  <rect x="325" y="112" width="250" height="90" rx="8" fill="#fff" stroke="#86efac"/>
+  <text x="335" y="132" font-size="12.5" fill="#0f172a">"Loved it!" -&gt; POS</text>
+  <text x="335" y="150" font-size="12.5" fill="#0f172a">"Broke in a day" -&gt; NEG</text>
+  <text x="335" y="170" font-size="12.5" fill="#0f172a">"Battery dies in 2 hours" -&gt;</text>
+  <text x="335" y="190" font-size="12.5" font-weight="700" fill="#16a34a">NEG</text>
+  <text x="450" y="228" text-anchor="middle" font-size="13" fill="#14532d">+ locks format and style</text>
+  <text x="450" y="248" text-anchor="middle" font-size="13" fill="#14532d">- uses more tokens</text>
+  <text x="450" y="268" text-anchor="middle" font-size="13" fill="#14532d">Use for: custom labels/format</text>
+
+  <!-- CoT -->
+  <rect x="600" y="50" width="280" height="270" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="740" y="78" text-anchor="middle" font-size="17" font-weight="700" fill="#78350f">Chain-of-thought</text>
+  <text x="740" y="98" text-anchor="middle" font-size="13" fill="#78350f">Ask it to reason step by step</text>
+  <rect x="615" y="112" width="250" height="90" rx="8" fill="#fff" stroke="#fcd34d"/>
+  <text x="625" y="132" font-size="12.5" fill="#0f172a">12 pens cost 36. Price of 5?</text>
+  <text x="625" y="150" font-size="12.5" fill="#0f172a">Step 1: 36 / 12 = 3 each</text>
+  <text x="625" y="168" font-size="12.5" fill="#0f172a">Step 2: 3 x 5 = 15</text>
+  <text x="625" y="190" font-size="12.5" font-weight="700" fill="#16a34a">Answer: 15</text>
+  <text x="740" y="228" text-anchor="middle" font-size="13" fill="#78350f">+ better math/logic/planning</text>
+  <text x="740" y="248" text-anchor="middle" font-size="13" fill="#78350f">- slower, more output tokens</text>
+  <text x="740" y="268" text-anchor="middle" font-size="13" fill="#78350f">Use for: multi-step problems</text>
+
+  <rect x="20" y="335" width="860" height="34" rx="10" fill="#fff" stroke="#cbd5e1"/>
+  <text x="450" y="357" text-anchor="middle" font-size="14" fill="#334155">Start simple (zero-shot) -&gt; add examples if format/style is off -&gt; add reasoning if logic is wrong</text>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="900" height="360" fill="#f8fafc"/>
+  <text x="450" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Multimodal models: many kinds of input, one brain</text>
+
+  <!-- inputs -->
+  <g font-size="14" text-anchor="middle">
+    <rect x="30" y="60" width="200" height="60" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="130" y="86" font-weight="700" fill="#1e3a8a">Text</text>
+    <text x="130" y="106" fill="#1e3a8a">questions, docs, code</text>
+
+    <rect x="30" y="150" width="200" height="60" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="130" y="176" font-weight="700" fill="#14532d">Images</text>
+    <text x="130" y="196" fill="#14532d">photos, charts, screenshots</text>
+
+    <rect x="30" y="240" width="200" height="60" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="130" y="266" font-weight="700" fill="#78350f">Audio</text>
+    <text x="130" y="286" fill="#78350f">speech, meetings (provider-dependent)</text>
+
+    <!-- model -->
+    <rect x="330" y="105" width="240" height="150" rx="16" fill="#ede9fe" stroke="#7c3aed" stroke-width="3"/>
+    <text x="450" y="155" font-size="18" font-weight="700" fill="#4c1d95">Multimodal LLM</text>
+    <text x="450" y="180" fill="#4c1d95">everything becomes tokens</text>
+    <text x="450" y="200" fill="#4c1d95">image -&gt; patches -&gt; tokens</text>
+    <text x="450" y="220" fill="#4c1d95">audio -&gt; frames -&gt; tokens</text>
+
+    <!-- outputs -->
+    <rect x="670" y="85" width="200" height="60" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="770" y="111" font-weight="700" fill="#1e3a8a">Text answer</text>
+    <text x="770" y="131" fill="#1e3a8a">almost every model</text>
+
+    <rect x="670" y="175" width="200" height="60" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="770" y="201" font-weight="700" fill="#78350f">Spoken audio</text>
+    <text x="770" y="221" fill="#78350f">audio-capable models / TTS</text>
+
+    <rect x="670" y="265" width="200" height="60" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+    <text x="770" y="291" font-weight="700" fill="#7f1d1d">Images (generated)</text>
+    <text x="770" y="311" fill="#7f1d1d">separate image-gen models</text>
+  </g>
+
+  <g stroke="#475569" stroke-width="2.5" marker-end="url(#a)">
+    <line x1="230" y1="90" x2="328" y2="150"/>
+    <line x1="230" y1="180" x2="328" y2="180"/>
+    <line x1="230" y1="270" x2="328" y2="210"/>
+    <line x1="570" y1="150" x2="668" y2="115"/>
+    <line x1="570" y1="180" x2="668" y2="205"/>
+    <line x1="570" y1="210" x2="668" y2="295"/>
+  </g>
+  <text x="450" y="345" text-anchor="middle" font-size="13" fill="#475569">Which inputs/outputs are supported differs by provider and model - always check the model's docs.</text>
+</svg>
