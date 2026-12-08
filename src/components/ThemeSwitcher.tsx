@@ -103,8 +103,8 @@ export default function ThemeSwitcher() {
                 aria-label={`${a.id} accent`}
                 onClick={() => choose(theme, a.id)}
                 style={{ background: a.color }}
-                className={`h-7 w-7 rounded-full ring-offset-2 ring-offset-[var(--surface-raised)] ${
-                  accent === a.id ? "ring-2 ring-[var(--text)]" : ""
+                className={`h-7 w-7 rounded-full ring-offset-2 ring-offset-[color:var(--surface-raised)] ${
+                  accent === a.id ? "ring-2 ring-[color:var(--text)]" : ""
                 }`}
               />
             ))}

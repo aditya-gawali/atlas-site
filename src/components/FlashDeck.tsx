@@ -138,7 +138,7 @@ export default function FlashDeck({ storageKey, cards }: { storageKey: string; c
             </div>
             <div className="flex gap-2">
               <button onClick={() => mark(false)} className="rounded-full border border-secondary px-4 py-2 text-sm font-medium text-secondary-text hover:bg-secondary-soft">Review again</button>
-              <button onClick={() => mark(true)} className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-[var(--background)] hover:opacity-90">Got it ✓</button>
+              <button onClick={() => mark(true)} className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-bg hover:opacity-90">Got it ✓</button>
             </div>
           </div>
         </>

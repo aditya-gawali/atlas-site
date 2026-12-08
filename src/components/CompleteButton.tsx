@@ -11,7 +11,7 @@ export default function CompleteButton({ id }: { id: string }) {
       aria-pressed={done}
       className={`no-print rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors ${
         done
-          ? "border-[var(--success)] bg-[var(--success)] text-[var(--background)]"
+          ? "border-[color:var(--success)] bg-[color:var(--success)] text-bg"
           : "border-line bg-raised text-fg-2 hover:border-accent hover:text-accent-strong"
       }`}
     >

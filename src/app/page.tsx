@@ -63,7 +63,7 @@ export default function Home() {
             {first && (
               <Link
                 href={`/${phases[0].slug}/${first.slug}/`}
-                className="rounded-full bg-fg px-6 py-3 text-sm font-semibold text-[var(--background)] hover:opacity-90"
+                className="rounded-full bg-fg px-6 py-3 text-sm font-semibold text-bg hover:opacity-90"
               >
                 Start with Day 1
               </Link>

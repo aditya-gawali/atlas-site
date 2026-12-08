@@ -87,7 +87,7 @@ export default function ReaderShell({
                     <span className="font-mono text-xs text-muted">{String(d.number).padStart(2, "0")}</span>
                     <span className="flex-1">{d.title}</span>
                     {completed.includes(`${phaseSlug}/${d.slug}`) && (
-                      <span className="text-[var(--success)]" title="Completed" aria-label="Completed">✓</span>
+                      <span className="text-[color:var(--success)]" title="Completed" aria-label="Completed">✓</span>
                     )}
                   </Link>
                 </li>

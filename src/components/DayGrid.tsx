@@ -36,7 +36,7 @@ export default function DayGrid({ items }: { items: DayCardData[] }) {
             onClick={() => setActive(c)}
             className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${
               active === c
-                ? "border-accent bg-accent text-[var(--background)] font-semibold"
+                ? "border-accent bg-accent text-bg font-semibold"
                 : "border-line text-fg-2 hover:bg-surface"
             }`}
           >
@@ -55,7 +55,7 @@ export default function DayGrid({ items }: { items: DayCardData[] }) {
             <div className="flex items-center justify-between text-xs">
               <span className="rounded-full bg-accent-soft px-2.5 py-1 font-semibold text-accent-strong">{d.category}</span>
               <span className="font-mono text-muted">
-                {completed.includes(d.id) && <span className="mr-2 text-[var(--success)]">✓ Done</span>}
+                {completed.includes(d.id) && <span className="mr-2 text-[color:var(--success)]">✓ Done</span>}
                 Day {String(d.number).padStart(2, "0")}
               </span>
             </div>
