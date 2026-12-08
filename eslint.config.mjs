@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Synced study material (sample code shown on the site, not app code).
+    "content/**",
+    "public/**",
   ]),
 ]);
 
