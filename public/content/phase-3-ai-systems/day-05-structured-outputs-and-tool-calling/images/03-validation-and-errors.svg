@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect width="800" height="400" fill="#f8fafc"/>
+  <text x="400" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Validate, run, and report errors back</text>
+
+  <!-- row of steps -->
+  <rect x="20" y="60" width="120" height="70" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="80" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="#4c1d95">Model emits</text>
+  <text x="80" y="110" text-anchor="middle" font-size="14" fill="#4c1d95">tool_use block</text>
+
+  <rect x="180" y="60" width="120" height="70" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="240" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">1. Known</text>
+  <text x="240" y="110" text-anchor="middle" font-size="14" fill="#1e3a8a">tool name?</text>
+
+  <rect x="340" y="60" width="120" height="70" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="400" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">2. Args match</text>
+  <text x="400" y="110" text-anchor="middle" font-size="14" fill="#1e3a8a">schema?</text>
+
+  <rect x="500" y="60" width="120" height="70" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="560" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">3. Run tool</text>
+  <text x="560" y="110" text-anchor="middle" font-size="14" fill="#1e3a8a">(try / catch)</text>
+
+  <rect x="660" y="60" width="120" height="70" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="720" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">4. Send</text>
+  <text x="720" y="110" text-anchor="middle" font-size="14" fill="#14532d">tool_result</text>
+
+  <g stroke="#475569" stroke-width="2.5" marker-end="url(#arr)">
+    <line x1="140" y1="95" x2="178" y2="95"/>
+    <line x1="300" y1="95" x2="338" y2="95"/>
+    <line x1="460" y1="95" x2="498" y2="95"/>
+    <line x1="620" y1="95" x2="658" y2="95"/>
+  </g>
+
+  <!-- failure arrows -->
+  <g stroke="#dc2626" stroke-width="2.5" marker-end="url(#arrRed)">
+    <line x1="240" y1="130" x2="240" y2="213"/>
+    <line x1="400" y1="130" x2="400" y2="213"/>
+    <line x1="560" y1="130" x2="560" y2="213"/>
+  </g>
+  <text x="252" y="170" font-size="13" fill="#991b1b">no</text>
+  <text x="412" y="170" font-size="13" fill="#991b1b">no</text>
+  <text x="572" y="170" font-size="13" fill="#991b1b">throws</text>
+
+  <!-- error box -->
+  <rect x="180" y="215" width="460" height="70" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="410" y="243" text-anchor="middle" font-size="15" font-weight="700" fill="#991b1b">Any failure becomes a tool_result</text>
+  <text x="410" y="266" text-anchor="middle" font-size="14" fill="#991b1b">is_error: true + a clear, specific message</text>
+  <path d="M640,250 L720,250 L720,132" fill="none" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arrRed)"/>
+
+  <!-- retry box -->
+  <rect x="20" y="315" width="760" height="70" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="400" y="345" text-anchor="middle" font-size="14" fill="#78350f">The model reads the error, fixes its arguments or explains the problem to the user.</text>
+  <text x="400" y="367" text-anchor="middle" font-size="14" fill="#78350f">Always cap the loop (for example 5 turns) so a confused model cannot run forever.</text>
+</svg>

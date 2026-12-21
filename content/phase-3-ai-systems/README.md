@@ -1,0 +1,27 @@
+# Phase 3 — AI Systems (Days 5–14)
+
+**Objective:** learn to build AI systems from scratch before relying on frameworks.
+
+> This is the most important phase of the roadmap. Spend extra time understanding the architecture behind each system.
+
+**Daily commitment:** 2 h concepts · 2 h hands-on coding · 1 h project work, revision and notes.
+
+| Day | Topic | Notes | Flashcards | Code |
+|-----|-------|-------|------------|------|
+| 5 | Structured Outputs and Tool Calling | [notes](Day-05-Structured-Outputs-and-Tool-Calling/notes.md) | [cards](Day-05-Structured-Outputs-and-Tool-Calling/flashcards.md) | [code](Day-05-Structured-Outputs-and-Tool-Calling/code/README.md) |
+
+Days 6–14 will be added as they are generated.
+
+## How each day folder is organised
+
+```
+Day-XX-Title/
+  notes.md        main notes (with diagrams)
+  flashcards.md   click-to-reveal flashcards + mini quiz
+  images/         SVG diagrams
+  code/           hands-on starter code
+```
+
+## Spaced-repetition schedule
+
+Review each day's flashcards on **day +1, +3, +7**.
