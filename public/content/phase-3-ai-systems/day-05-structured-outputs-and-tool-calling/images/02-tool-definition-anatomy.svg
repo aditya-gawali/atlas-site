@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="800" height="380" fill="#f8fafc"/>
+  <text x="400" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Anatomy of a tool definition</text>
+
+  <!-- name -->
+  <rect x="30" y="55" width="330" height="70" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="46" y="80" font-size="15" font-weight="700" fill="#1e3a8a">name</text>
+  <text x="46" y="106" font-size="14" font-family="Consolas, monospace" fill="#0f172a">"get_weather"</text>
+
+  <!-- description -->
+  <rect x="30" y="140" width="330" height="90" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="46" y="165" font-size="15" font-weight="700" fill="#78350f">description</text>
+  <text x="46" y="190" font-size="14" font-family="Consolas, monospace" fill="#0f172a">"Get current weather for a city."</text>
+  <text x="46" y="212" font-size="14" font-family="Consolas, monospace" fill="#0f172a">"Use when asked about weather."</text>
+
+  <!-- input_schema -->
+  <rect x="30" y="245" width="330" height="115" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="46" y="270" font-size="15" font-weight="700" fill="#14532d">input_schema</text>
+  <text x="46" y="295" font-size="14" font-family="Consolas, monospace" fill="#0f172a">{ type: "object",</text>
+  <text x="46" y="317" font-size="14" font-family="Consolas, monospace" fill="#0f172a">  properties: { city: {type:"string"} },</text>
+  <text x="46" y="339" font-size="14" font-family="Consolas, monospace" fill="#0f172a">  required: ["city"] }</text>
+
+  <!-- arrows -->
+  <g stroke="#475569" stroke-width="2.5" marker-end="url(#arr)">
+    <line x1="362" y1="90" x2="430" y2="90"/>
+    <line x1="362" y1="185" x2="430" y2="185"/>
+    <line x1="362" y1="302" x2="430" y2="302"/>
+  </g>
+
+  <!-- explanations -->
+  <g font-size="14" fill="#0f172a">
+    <text x="440" y="82">The name the model writes back.</text>
+    <text x="440" y="102">Short, snake_case, unique.</text>
+    <text x="440" y="160">The model reads this to decide</text>
+    <text x="440" y="180">WHEN to call the tool. Say what it</text>
+    <text x="440" y="200">does, what it returns, when to use it.</text>
+    <text x="440" y="277">JSON Schema for the arguments:</text>
+    <text x="440" y="297">types, required fields, enums.</text>
+    <text x="440" y="317">The model fills it in; YOU validate it.</text>
+  </g>
+</svg>

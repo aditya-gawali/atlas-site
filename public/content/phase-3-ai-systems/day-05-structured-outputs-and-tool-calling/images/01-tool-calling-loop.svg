@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="800" height="470" fill="#f8fafc"/>
+  <text x="400" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">The tool-calling loop</text>
+
+  <!-- lane headers -->
+  <rect x="30" y="52" width="170" height="40" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="115" y="78" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">Your app (code)</text>
+  <rect x="315" y="52" width="170" height="40" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="400" y="78" text-anchor="middle" font-size="15" font-weight="700" fill="#4c1d95">The LLM</text>
+  <rect x="600" y="52" width="170" height="40" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="685" y="78" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">Tools / APIs</text>
+
+  <!-- lifelines -->
+  <g stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 5">
+    <line x1="115" y1="92" x2="115" y2="405"/>
+    <line x1="400" y1="92" x2="400" y2="405"/>
+    <line x1="685" y1="92" x2="685" y2="405"/>
+  </g>
+
+  <!-- messages -->
+  <g stroke="#475569" stroke-width="2.5" marker-end="url(#arr)">
+    <line x1="115" y1="140" x2="395" y2="140"/>
+    <line x1="400" y1="190" x2="120" y2="190"/>
+    <line x1="115" y1="240" x2="680" y2="240"/>
+    <line x1="685" y1="290" x2="120" y2="290"/>
+    <line x1="115" y1="340" x2="395" y2="340"/>
+    <line x1="400" y1="390" x2="120" y2="390"/>
+  </g>
+  <g font-size="14" fill="#0f172a" text-anchor="middle">
+    <text x="258" y="130">1. question + tool definitions</text>
+    <text x="258" y="180">2. tool_use: name + arguments</text>
+    <text x="520" y="230">3. validate args, then run the tool</text>
+    <text x="400" y="280">4. result (or error)</text>
+    <text x="258" y="330">5. tool_result sent to the model</text>
+    <text x="258" y="380">6. final answer in plain text</text>
+  </g>
+
+  <rect x="30" y="418" width="740" height="40" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="400" y="443" text-anchor="middle" font-size="14" fill="#78350f">Steps 2-5 repeat until stop_reason is end_turn. The model never runs code: your app does.</text>
+</svg>
