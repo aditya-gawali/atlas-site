@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="800" height="380" fill="#f8fafc"/>
+  <text x="400" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Short-term vs long-term agent memory</text>
+
+  <!-- short-term panel -->
+  <rect x="20" y="55" width="320" height="295" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="180" y="82" text-anchor="middle" font-size="17" font-weight="700" fill="#1e3a8a">Short-term memory</text>
+  <text x="180" y="102" text-anchor="middle" font-size="14" fill="#334155">inside the context window</text>
+  <rect x="40" y="118" width="280" height="40" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="180" y="143" text-anchor="middle" font-size="14" fill="#1e3a8a">System prompt</text>
+  <rect x="40" y="168" width="280" height="40" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="180" y="193" text-anchor="middle" font-size="14" fill="#1e3a8a">Recent messages (last N turns)</text>
+  <rect x="40" y="218" width="280" height="40" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="180" y="243" text-anchor="middle" font-size="14" fill="#14532d">Retrieved memories</text>
+  <rect x="40" y="268" width="280" height="40" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="180" y="293" text-anchor="middle" font-size="14" fill="#78350f">Current question</text>
+  <text x="180" y="334" text-anchor="middle" font-size="14" fill="#334155">Fast but small; gone after the call</text>
+
+  <!-- long-term panel -->
+  <rect x="460" y="55" width="320" height="295" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="620" y="82" text-anchor="middle" font-size="17" font-weight="700" fill="#4c1d95">Long-term memory</text>
+  <text x="620" y="102" text-anchor="middle" font-size="14" fill="#334155">outside, in a database</text>
+  <rect x="480" y="118" width="280" height="40" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="620" y="143" text-anchor="middle" font-size="14" fill="#4c1d95">Conversation log (episodic)</text>
+  <rect x="480" y="168" width="280" height="40" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="620" y="193" text-anchor="middle" font-size="14" fill="#4c1d95">Facts and preferences (semantic)</text>
+  <rect x="480" y="218" width="280" height="40" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="620" y="243" text-anchor="middle" font-size="14" fill="#4c1d95">Embeddings + metadata</text>
+  <rect x="480" y="268" width="280" height="40" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="620" y="293" text-anchor="middle" font-size="14" fill="#4c1d95">Search index (vector similarity)</text>
+  <text x="620" y="334" text-anchor="middle" font-size="14" fill="#334155">Big and durable; must be retrieved</text>
+
+  <!-- arrows between panels -->
+  <text x="400" y="150" text-anchor="middle" font-size="14" fill="#0f172a">retrieve</text>
+  <line x1="458" y1="165" x2="342" y2="165" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="342" y1="245" x2="458" y2="245" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="400" y="272" text-anchor="middle" font-size="14" fill="#0f172a">save</text>
+</svg>

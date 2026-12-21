@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 390" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="800" height="390" fill="#f8fafc"/>
+  <text x="400" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">One turn of the memory agent</text>
+
+  <rect x="31" y="65" width="130" height="90" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="96" y="105" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">1. User</text>
+  <text x="96" y="126" text-anchor="middle" font-size="14" fill="#1e3a8a">message</text>
+
+  <rect x="183" y="65" width="130" height="90" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="248" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="#4c1d95">2. Search</text>
+  <text x="248" y="116" text-anchor="middle" font-size="14" fill="#4c1d95">memory DB</text>
+  <text x="248" y="136" text-anchor="middle" font-size="14" fill="#4c1d95">(top-k)</text>
+
+  <rect x="335" y="65" width="130" height="90" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="400" y="105" text-anchor="middle" font-size="14" font-weight="700" fill="#78350f">3. Build</text>
+  <text x="400" y="126" text-anchor="middle" font-size="14" fill="#78350f">the prompt</text>
+
+  <rect x="487" y="65" width="130" height="90" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="552" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="#4c1d95">4. Claude</text>
+  <text x="552" y="116" text-anchor="middle" font-size="14" fill="#4c1d95">answers, may</text>
+  <text x="552" y="136" text-anchor="middle" font-size="14" fill="#4c1d95">save_memory</text>
+
+  <rect x="639" y="65" width="130" height="90" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="704" y="105" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">5. Reply +</text>
+  <text x="704" y="126" text-anchor="middle" font-size="14" fill="#14532d">log the chat</text>
+
+  <g stroke="#475569" stroke-width="2.5" marker-end="url(#arr)">
+    <line x1="161" y1="110" x2="181" y2="110"/>
+    <line x1="313" y1="110" x2="333" y2="110"/>
+    <line x1="465" y1="110" x2="485" y2="110"/>
+    <line x1="617" y1="110" x2="637" y2="110"/>
+  </g>
+
+  <!-- database -->
+  <rect x="290" y="230" width="220" height="80" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="400" y="258" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">SQLite: memory.db</text>
+  <text x="400" y="280" text-anchor="middle" font-size="14" fill="#14532d">memories table (facts + vectors)</text>
+  <text x="400" y="299" text-anchor="middle" font-size="14" fill="#14532d">messages table (chat log)</text>
+
+  <path d="M248,155 L248,195 L330,195 L330,228" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="196" y="196" text-anchor="middle" font-size="14" fill="#0f172a">read</text>
+  <path d="M552,155 L552,195 L470,195 L470,228" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="600" y="196" text-anchor="middle" font-size="14" fill="#0f172a">write</text>
+
+  <rect x="30" y="335" width="740" height="40" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="400" y="360" text-anchor="middle" font-size="14" fill="#713f12">Prompt = rules + retrieved memories + last 8 messages + the new question</text>
+</svg>

@@ -11,8 +11,9 @@
 | 5 | Structured Outputs and Tool Calling | [notes](Day-05-Structured-Outputs-and-Tool-Calling/notes.md) | [cards](Day-05-Structured-Outputs-and-Tool-Calling/flashcards.md) | [code](Day-05-Structured-Outputs-and-Tool-Calling/code/README.md) |
 
 | 6 | Agent Fundamentals | [notes](Day-06-Agent-Fundamentals/notes.md) | [cards](Day-06-Agent-Fundamentals/flashcards.md) | [code](Day-06-Agent-Fundamentals/code/README.md) |
+| 7 | Agent Memory | [notes](Day-07-Agent-Memory/notes.md) | [cards](Day-07-Agent-Memory/flashcards.md) | [code](Day-07-Agent-Memory/code/README.md) |
 
-Days 7–14 will be added as they are generated.
+Days 8–14 will be added as they are generated.
 
 ## How each day folder is organised
 
