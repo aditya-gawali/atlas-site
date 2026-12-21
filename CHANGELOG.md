@@ -5,6 +5,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ## [Unreleased]
 
+- Added Day 05: Structured Outputs and Tool Calling
+- Added Day 06: Agent Fundamentals
+
 ## [0.1.0]
 
 First release: an online reader for the Phase 2 (AI Primitives) notes, Days 1–4.
