@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="800" height="400" fill="#f8fafc"/>
+  <text x="400" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Embeddings-based retrieval</text>
+
+  <!-- write path -->
+  <text x="20" y="62" font-size="16" font-weight="700" fill="#14532d">Write path: saving a memory</text>
+  <rect x="20" y="78" width="170" height="70" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="105" y="108" text-anchor="middle" font-size="14" fill="#1e3a8a">Text:</text>
+  <text x="105" y="128" text-anchor="middle" font-size="14" fill="#1e3a8a">"User likes TypeScript"</text>
+  <rect x="230" y="78" width="160" height="70" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="310" y="108" text-anchor="middle" font-size="14" fill="#4c1d95">Embedding</text>
+  <text x="310" y="128" text-anchor="middle" font-size="14" fill="#4c1d95">model</text>
+  <rect x="430" y="78" width="170" height="70" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="515" y="108" text-anchor="middle" font-size="14" fill="#78350f">Vector (list of numbers)</text>
+  <text x="515" y="128" text-anchor="middle" font-size="14" fill="#78350f">[0.12, -0.40, 0.88 ...]</text>
+  <rect x="640" y="78" width="140" height="70" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="710" y="108" text-anchor="middle" font-size="14" fill="#14532d">Database row</text>
+  <text x="710" y="128" text-anchor="middle" font-size="14" fill="#14532d">text + vector</text>
+  <g stroke="#475569" stroke-width="2.5" marker-end="url(#arr)">
+    <line x1="190" y1="113" x2="228" y2="113"/>
+    <line x1="390" y1="113" x2="428" y2="113"/>
+    <line x1="600" y1="113" x2="638" y2="113"/>
+  </g>
+
+  <!-- read path -->
+  <text x="20" y="232" font-size="16" font-weight="700" fill="#1e3a8a">Read path: answering a question</text>
+  <rect x="20" y="248" width="170" height="70" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="105" y="278" text-anchor="middle" font-size="14" fill="#1e3a8a">Question:</text>
+  <text x="105" y="298" text-anchor="middle" font-size="14" fill="#1e3a8a">"Which language?"</text>
+  <rect x="230" y="248" width="160" height="70" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="310" y="278" text-anchor="middle" font-size="14" fill="#4c1d95">Same embedding</text>
+  <text x="310" y="298" text-anchor="middle" font-size="14" fill="#4c1d95">model</text>
+  <rect x="430" y="248" width="170" height="70" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="515" y="278" text-anchor="middle" font-size="14" fill="#78350f">Cosine similarity</text>
+  <text x="515" y="298" text-anchor="middle" font-size="14" fill="#78350f">vs stored vectors</text>
+  <rect x="640" y="248" width="140" height="70" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="710" y="278" text-anchor="middle" font-size="14" fill="#14532d">Top-k go into</text>
+  <text x="710" y="298" text-anchor="middle" font-size="14" fill="#14532d">the prompt</text>
+  <g stroke="#475569" stroke-width="2.5" marker-end="url(#arr)">
+    <line x1="190" y1="283" x2="228" y2="283"/>
+    <line x1="390" y1="283" x2="428" y2="283"/>
+    <line x1="600" y1="283" x2="638" y2="283"/>
+  </g>
+  <path d="M710,150 L710,200 L515,200 L515,246" fill="none" stroke="#475569" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <text x="612" y="192" text-anchor="middle" font-size="14" fill="#0f172a">stored vectors</text>
+
+  <rect x="30" y="345" width="740" height="40" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="400" y="370" text-anchor="middle" font-size="14" fill="#713f12">Similar meaning means vectors point the same way (cosine near 1). Use the SAME model to write and read.</text>
+</svg>
