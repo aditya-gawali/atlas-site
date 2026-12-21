@@ -1,0 +1,7 @@
+Monthly expenses (INR)
+rent: 15000
+food: 6200
+transport: 1800
+food: 2300
+entertainment: 2500
+transport: 900

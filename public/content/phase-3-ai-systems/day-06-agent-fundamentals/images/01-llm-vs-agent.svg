@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="800" height="360" fill="#f8fafc"/>
+  <text x="400" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">LLM call vs agent</text>
+
+  <!-- left panel -->
+  <rect x="20" y="50" width="350" height="290" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="195" y="78" text-anchor="middle" font-size="17" font-weight="700" fill="#1e3a8a">Plain LLM call</text>
+  <rect x="45" y="110" width="90" height="50" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="90" y="141" text-anchor="middle" font-size="14" fill="#1e3a8a">Prompt</text>
+  <rect x="155" y="110" width="80" height="50" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="195" y="141" text-anchor="middle" font-size="14" fill="#4c1d95">LLM</text>
+  <rect x="255" y="110" width="90" height="50" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="300" y="141" text-anchor="middle" font-size="14" fill="#14532d">Answer</text>
+  <g stroke="#475569" stroke-width="2.5" marker-end="url(#arr)">
+    <line x1="135" y1="135" x2="153" y2="135"/>
+    <line x1="235" y1="135" x2="253" y2="135"/>
+  </g>
+  <g font-size="14" fill="#0f172a">
+    <text x="45" y="205">One step in, one step out</text>
+    <text x="45" y="232">No actions in the world</text>
+    <text x="45" y="259">Cannot check its own work</text>
+    <text x="45" y="286">You decide what happens next</text>
+    <text x="45" y="313">Like asking a question</text>
+  </g>
+
+  <!-- right panel -->
+  <rect x="430" y="50" width="350" height="290" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="605" y="78" text-anchor="middle" font-size="17" font-weight="700" fill="#4c1d95">Agent</text>
+  <rect x="450" y="100" width="95" height="55" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="497" y="132" text-anchor="middle" font-size="14" fill="#1e3a8a">Goal</text>
+  <rect x="570" y="95" width="180" height="70" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="660" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="#4c1d95">LOOP</text>
+  <text x="660" y="140" text-anchor="middle" font-size="14" fill="#4c1d95">LLM + tools + history</text>
+  <line x1="545" y1="130" x2="568" y2="130" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+  <g font-size="14" fill="#0f172a">
+    <text x="450" y="205">Many steps toward a goal</text>
+    <text x="450" y="232">Uses tools to act and look things up</text>
+    <text x="450" y="259">Sees results and adapts its plan</text>
+    <text x="450" y="286">Decides when it is done (you set limits)</text>
+    <text x="450" y="313">Like giving a task to an assistant</text>
+  </g>
+</svg>

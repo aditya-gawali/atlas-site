@@ -1,0 +1,4 @@
+Study plan notes
+- Finish Day 6 notes
+- Build the agent loop from scratch
+- Review the Day 5 flashcards
