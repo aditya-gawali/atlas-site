@@ -121,10 +121,10 @@ const vectors = await embedder.embed(chunks.map(c => c.text));   // one vector p
 - **Batch** requests (we send 32 chunks at a time); APIs limit batch and input sizes.
 - **Same model** for chunks and questions. Changing models means **re-embedding everything**. Our store records the embedder per chunk and ignores mismatches.
 - Embedding is **cheap** compared with generation, and happens once per chunk, not per question.
-- Models differ in **dimensions**, language support, maximum input length and price: check the provider docs. Anthropic has no embedding model; its docs point to Voyage AI. Alternatives: OpenAI, Google, Cohere, or local open-source models.
+- Models differ in **dimensions**, language support, maximum input length and price: check the provider docs. We use Gemini's `gemini-embedding-001`. Alternatives: OpenAI, Voyage AI, Cohere, or local open-source models.
 - Some providers offer separate **query** and **document** input types for better retrieval: check the docs.
 
-> 💡 Today's default is the **toy embedder** (shared words only). It runs offline but cannot match "car" with "automobile". Set `VOYAGE_API_KEY` to feel the difference: paraphrased questions start to work.
+> 💡 The **toy embedder** (`EMBEDDER=toy`, shared words only) runs offline but cannot match "car" with "automobile". Compare it with the default Gemini embeddings to feel the difference on paraphrased questions.
 
 **Why it matters:** the embedding model sets the ceiling for retrieval quality. Chunks that don't embed well can never be found.
 
@@ -337,7 +337,7 @@ SOURCES CITED:
    - `MIN_SIM=0.6` (too strict) and `MIN_SIM=0` (too loose).
    - Change `chunkText` defaults to `size = 80` and then `size = 5000`.
    - Edit a document, re-run `ingest.ts`, confirm only that file is re-embedded.
-8. **Paraphrase test:** ask `What is the maximum I can spend on accommodation per night?` ("hotel" is not in the question). Compare the toy embedder with `VOYAGE_API_KEY` set (delete `rag.db` between runs).
+8. **Paraphrase test:** ask `What is the maximum I can spend on accommodation per night?` ("hotel" is not in the question). Compare Gemini embeddings with `EMBEDDER=toy` (delete `rag.db` between runs).
 
 **Stretch goals**
 - ⭐ Add **contextual chunk headers**: prepend the file name and heading to each chunk before embedding.

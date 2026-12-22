@@ -16,7 +16,7 @@ A small TypeScript CLI that covers every Phase 2 requirement.
 ```powershell
 cd "Phase-2-AI-Primitives/Day-04-Model-Capabilities-and-Project/project"
 npm install
-$env:ANTHROPIC_API_KEY = "your-key-here"
+Copy-Item .env.example .env   # then put your GEMINI_API_KEY in .env
 npm start
 ```
 
@@ -37,7 +37,7 @@ Open `src/models.ts` and fill `inPerM` / `outPerM` (USD per **1 million** tokens
 ## Your upgrade tasks (the real learning)
 
 1. Swap the simple history trimming for your **Day 3 `HistoryManager`** (rolling summary + budget).
-2. Add a **second provider** (OpenAI/Gemini) behind the same `models.ts` interface.
+2. Add a **second provider** (OpenAI/Anthropic) behind the same `models.ts` interface.
 3. Stream the answer token by token.
 4. Save/load conversations as JSON.
 5. Add a tiny web UI (Express + HTML or Next.js) after the CLI works.
@@ -45,4 +45,4 @@ Open `src/models.ts` and fill `inPerM` / `outPerM` (USD per **1 million** tokens
 ## Notes
 
 - Images are re-sent with every later turn while they stay in history, which costs input tokens. Use `/compact` or `/reset` to drop them.
-- Supported image types here: png, jpg/jpeg, gif, webp.
+- Supported image types here: png, jpg/jpeg, webp.

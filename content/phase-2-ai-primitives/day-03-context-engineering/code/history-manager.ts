@@ -1,5 +1,5 @@
 // Day 3 - Conversation-history manager: history + summarization + token limits.
-import Anthropic from "@anthropic-ai/sdk";
+import { GoogleGenAI } from "@google/genai";
 
 export type Msg = { role: "user" | "assistant"; content: string };
 
@@ -8,7 +8,7 @@ export interface Options {
   model: string;
   summaryModel?: string;   // a cheap model is fine for summarizing
   maxInputTokens: number;  // budget for system + summary + history (NOT output)
-  maxOutputTokens: number; // max_tokens for each reply
+  maxOutputTokens: number; // maximum output tokens for each reply
   keepRecent: number;      // how many latest messages to keep verbatim
 }
 
@@ -18,9 +18,12 @@ export const estimateTokens = (text: string) => Math.ceil(text.length / 4);
 export class HistoryManager {
   private messages: Msg[] = [];
   private summary = "";
-  private client = new Anthropic();
+  private client = new GoogleGenAI({});
+  private o: Options;
 
-  constructor(private o: Options) {}
+  constructor(o: Options) {
+    this.o = o;
+  }
 
   /** Tokens we would send right now (system + summary + messages). */
   usedTokens(): number {
@@ -41,18 +44,18 @@ export class HistoryManager {
     const old = this.messages.slice(0, cut);
     const transcript = old.map((m) => `${m.role.toUpperCase()}: ${m.content}`).join("\n");
 
-    const r = await this.client.messages.create({
+    const r = await this.client.models.generateContent({
       model: this.o.summaryModel ?? this.o.model,
-      max_tokens: 300,
-      temperature: 0,
-      system: "You compress conversations. Keep names, numbers, decisions, user preferences and open questions. Drop small talk.",
-      messages: [{
-        role: "user",
-        content: `Previous summary:\n${this.summary || "(none)"}\n\nNew messages:\n${transcript}\n\nWrite an updated summary in at most 120 words.`,
-      }],
+      config: {
+        maxOutputTokens: 300,
+        temperature: 0,
+        systemInstruction: "You compress conversations. Keep names, numbers, decisions, user preferences and open questions. Drop small talk.",
+      },
+      contents: `Previous summary:\n${this.summary || "(none)"}\n\nNew messages:\n${transcript}\n\nWrite an updated summary in at most 120 words.`,
     });
-    const b = r.content[0];
-    this.summary = b.type === "text" ? b.text.trim() : this.summary;
+    const summary = r.text?.trim();
+    if (!summary) throw new Error("Gemini returned an empty summary.");
+    this.summary = summary;
     this.messages = this.messages.slice(cut);
     console.log(`  [summarized ${old.length} old messages -> ${estimateTokens(this.summary)} token summary]`);
     return true;
@@ -75,16 +78,22 @@ export class HistoryManager {
       ? `${this.o.system}\n\nSummary of earlier conversation:\n${this.summary}`
       : this.o.system;
 
-    const r = await this.client.messages.create({
+    const estimatedPromptTokens = this.usedTokens();
+    const r = await this.client.models.generateContent({
       model: this.o.model,
-      max_tokens: this.o.maxOutputTokens,
-      system,
-      messages: this.messages,
+      config: {
+        maxOutputTokens: this.o.maxOutputTokens,
+        systemInstruction: system,
+      },
+      contents: this.messages.map((m) => ({
+        role: m.role === "assistant" ? "model" : "user",
+        parts: [{ text: m.content }],
+      })),
     });
-    const b = r.content[0];
-    const text = b.type === "text" ? b.text : "";
+    const text = r.text;
+    if (!text?.trim()) throw new Error("Gemini returned an empty response.");
     this.messages.push({ role: "assistant", content: text });
-    return { text, usage: r.usage, estimatedPromptTokens: this.usedTokens() };
+    return { text, usage: r.usageMetadata, estimatedPromptTokens };
   }
 
   getSummary() { return this.summary; }

@@ -1,5 +1,5 @@
 // Day 5 - Tool registry: definitions (what the MODEL sees) + validation (what YOU enforce) + code.
-import type Anthropic from "@anthropic-ai/sdk";
+import type { FunctionDeclaration } from "@google/genai";
 import { z } from "zod";
 
 // ---------- 1) Calculator (safe: no eval) ----------
@@ -92,8 +92,8 @@ const registry = {
 };
 
 // What we send to the API.
-export const toolDefs: Anthropic.Tool[] = Object.entries(registry).map(([name, t]) => ({
-  name, description: t.description, input_schema: t.input_schema,
+export const toolDefs: FunctionDeclaration[] = Object.entries(registry).map(([name, t]) => ({
+  name, description: t.description, parametersJsonSchema: t.input_schema,
 }));
 
 // Run one tool call safely. NEVER throws: failures become { is_error: true } results the model can react to.

@@ -5,10 +5,8 @@ A support desk built as a **workflow**: classify → route → handle, with para
 ## Setup
 
 ```bash
-npm init -y
-npm pkg set type=module   # the scripts use ES modules (top-level await)
-npm i @anthropic-ai/sdk zod tsx
-# PowerShell:  $env:ANTHROPIC_API_KEY = "sk-ant-..."
+npm install
+cp .env.example .env      # then put your GEMINI_API_KEY in .env (never commit it)
 ```
 
 ## Files

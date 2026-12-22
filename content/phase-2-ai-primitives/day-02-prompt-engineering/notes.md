@@ -33,19 +33,18 @@ The model only sees **the text you give it**. A **prompt** is that text. Clear, 
 | `assistant` | The model (or you, as *pre-filled* examples) | Previous replies; can seed few-shot examples |
 
 ```ts
-await client.messages.create({
-  model: "claude-sonnet-5-5",
-  max_tokens: 500,
-  system: "You are a polite support agent. Answer in 3 bullets.", // system
-  messages: [
-    { role: "user", content: "Where is my order?" },              // user
-    { role: "assistant", content: "Could you share your order ID?" }, // earlier reply
-    { role: "user", content: "It's #123" },                       // new turn
+await ai.models.generateContent({
+  model: "gemini-3.5-flash-lite",
+  config: { systemInstruction: "You are a polite support agent. Answer in 3 bullets." }, // system
+  contents: [
+    { role: "user", parts: [{ text: "Where is my order?" }] },              // user
+    { role: "model", parts: [{ text: "Could you share your order ID?" }] }, // earlier reply
+    { role: "user", parts: [{ text: "It's #123" }] },                       // new turn
   ],
 });
 ```
 
-📌 In Anthropic's API `system` is a separate parameter; in OpenAI's it's a message with `role: "system"` (or `developer`). Same idea.
+📌 In Gemini the system prompt is `config.systemInstruction` and the assistant role is called `model`; in Anthropic's API `system` is a separate parameter; in OpenAI's it's a message with `role: "system"` (or `developer`). Same idea.
 
 ---
 

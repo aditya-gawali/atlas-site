@@ -2,13 +2,9 @@
 
 ## Setup
 
-Same as Day 5 (`@anthropic-ai/sdk`, `zod`, `tsx`, `ANTHROPIC_API_KEY`). In a new or existing folder:
-
 ```bash
-npm init -y
-npm pkg set type=module   # the scripts use ES modules (top-level await)
-npm i @anthropic-ai/sdk zod tsx
-# PowerShell:  $env:ANTHROPIC_API_KEY = "sk-ant-..."
+npm install
+cp .env.example .env      # then put your GEMINI_API_KEY in .env (never commit it)
 ```
 
 Node 20.11+ is needed for `import.meta.dirname` (on older Node, replace it with `dirname(fileURLToPath(import.meta.url))`).

@@ -33,13 +33,13 @@
   </g>
   <g font-size="14" fill="#0f172a" text-anchor="middle">
     <text x="258" y="130">1. question + tool definitions</text>
-    <text x="258" y="180">2. tool_use: name + arguments</text>
+    <text x="258" y="180">2. functionCall: name + args</text>
     <text x="520" y="230">3. validate args, then run the tool</text>
     <text x="400" y="280">4. result (or error)</text>
-    <text x="258" y="330">5. tool_result sent to the model</text>
+    <text x="258" y="330">5. functionResponse to model</text>
     <text x="258" y="380">6. final answer in plain text</text>
   </g>
 
   <rect x="30" y="418" width="740" height="40" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-  <text x="400" y="443" text-anchor="middle" font-size="14" fill="#78350f">Steps 2-5 repeat until stop_reason is end_turn. The model never runs code: your app does.</text>
+  <text x="400" y="443" text-anchor="middle" font-size="14" fill="#78350f">Steps 2-5 repeat until no function call comes back. The model never runs code: your app does.</text>
 </svg>

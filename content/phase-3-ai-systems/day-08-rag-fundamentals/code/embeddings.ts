@@ -1,7 +1,8 @@
 // Day 8 - Embeddings (same helper as Day 7, copied so this folder runs on its own).
-// Anthropic has no embedding model of its own (its docs point to Voyage AI), so:
-//   1) toyEmbedder    - offline, no key, but LEXICAL (shared words), not truly semantic
-//   2) voyageEmbedder - real semantic embeddings, used automatically if VOYAGE_API_KEY is set
+//   1) geminiEmbedder - real semantic embeddings (default)
+//   2) toyEmbedder    - set EMBEDDER=toy: offline and free, but LEXICAL (shared words), not semantic
+import { createGoogleClient } from "./gemini.ts"; // also loads .env
+
 export interface Embedder { name: string; embed(texts: string[]): Promise<number[][]> }
 
 const DIM = 256;
@@ -31,27 +32,23 @@ export const toyEmbedder: Embedder = {
   },
 };
 
-// REAL: Voyage AI over HTTP (check Voyage's docs for current model names and batch limits).
-function voyageEmbedder(key: string): Embedder {
-  const model = process.env.VOYAGE_MODEL ?? "voyage-3.5";
+// REAL: Gemini embeddings (check the Gemini API docs for current model names and batch limits).
+function geminiEmbedder(): Embedder {
+  const ai = createGoogleClient();
+  const model = process.env.GEMINI_EMBED_MODEL ?? "gemini-embedding-001";
   return {
-    name: `voyage:${model}`,
+    name: `gemini:${model}`,
     async embed(texts) {
-      const res = await fetch("https://api.voyageai.com/v1/embeddings", {
-        method: "POST",
-        headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
-        body: JSON.stringify({ input: texts, model }),
-      });
-      if (!res.ok) throw new Error(`Embedding API error ${res.status}: ${await res.text()}`);
-      const json = (await res.json()) as { data: { embedding: number[] }[] };
-      return json.data.map((d) => d.embedding);
+      const res = await ai.models.embedContent({ model, contents: texts, config: { outputDimensionality: 768 } });
+      const vectors = res.embeddings?.map((e) => e.values ?? []) ?? [];
+      if (vectors.length !== texts.length) throw new Error("Embedding API returned an unexpected number of vectors.");
+      return vectors;
     },
   };
 }
 
 export function getEmbedder(): Embedder {
-  const key = process.env.VOYAGE_API_KEY;
-  return key ? voyageEmbedder(key) : toyEmbedder;
+  return process.env.EMBEDDER === "toy" ? toyEmbedder : geminiEmbedder();
 }
 
 export function cosine(a: number[], b: number[]): number {

@@ -31,9 +31,9 @@ Five ingredients:
 | Ingredient | In our code |
 |------------|-------------|
 | **Goal** | The user's request (`"Read expenses.txt and find the biggest category"`) |
-| **Brain** | The LLM (`claude-sonnet-5-5`) that reasons about what to do |
+| **Brain** | The LLM (a Gemini model) that reasons about what to do |
 | **Tools** | Functions the agent may use (`list_files`, `read_file`, `calculator`) |
-| **Memory** | The `messages` array: goal, past steps and tool results |
+| **Memory** | The `contents` array: goal, past steps and tool results |
 | **Loop + limits** | Your `for` loop, iteration cap and stop checks |
 
 Examples: a coding agent that edits files and runs tests; a research agent that searches, reads and summarizes; a support agent that looks up orders and issues refunds (with approval).
@@ -84,12 +84,12 @@ flowchart TD
   G([Goal]) --> P[Perceive: goal + history + tool results]
   P --> R[Reason: LLM picks the next step]
   R -->|tool request| A[Act: validate and run the tool]
-  A -->|tool_result added to history| P
+  A -->|result added to history| P
   R -->|no tool needed| F([Final answer])
   P -.->|iteration cap, budget, stuck| S([Forced stop])
 ```
 
-It is exactly the loop from Day 5 (`stop_reason: "tool_use"` → run tools → send `tool_result`) with three additions: **a goal that needs several steps, guards, and a reported stop reason.**
+It is exactly the loop from Day 5 (`functionCall` → run tools → send `functionResponse`) with three additions: **a goal that needs several steps, guards, and a reported stop reason.**
 
 **Why it matters:** every agent framework (LangChain, LangGraph, the Agent SDKs) is a more featureful version of this ~60-line loop. Understanding it means you can debug any of them.
 
@@ -99,8 +99,8 @@ It is exactly the loop from Day 5 (`stop_reason: "tool_use"` → run tools → s
 
 | Stage | Meaning | In the code |
 |-------|---------|-------------|
-| **Perception** | Taking in the current situation: the goal, what has happened so far, and the newest tool results | The whole `messages` array is sent to the model each iteration |
-| **Reasoning** | Deciding what to do next: which tool, with what arguments, or whether to stop | The model's response (`thought:` text + a `tool_use` block) |
+| **Perception** | Taking in the current situation: the goal, what has happened so far, and the newest tool results | The whole `contents` array is sent to the model each iteration |
+| **Reasoning** | Deciding what to do next: which tool, with what arguments, or whether to stop | The model's response (`thought:` text + a `functionCall`) |
 | **Action** | Doing something in the world | `executeTool(...)`, which runs a function and returns an observation |
 
 After action comes **observation** (the tool result), which becomes part of the next perception. That is why the loop is called *perceive → reason → act → observe*.
@@ -157,7 +157,7 @@ An agent must know **when to stop**. There are four ways a loop can end:
 
 | # | Condition | How we detect it | What to do |
 |---|-----------|------------------|-----------|
-| 1 | **Goal reached** | Response has no tool request (`stop_reason` is `end_turn`) | Return the answer |
+| 1 | **Goal reached** | Response has no `functionCalls` | Return the answer |
 | 2 | **Max iterations** | Loop counter hits the cap | Return a partial result and say why |
 | 3 | **Stuck / repeating** | Same tool + same arguments seen 3 times | Nudge once, then stop |
 | 4 | **Budget or fatal error** | Tokens or time exceeded; unrecoverable API error | Stop, report |
@@ -182,13 +182,13 @@ Other conditions you may add later: a **time limit**, a **cost limit**, a **user
 
 | Layer | Example | Handling |
 |-------|---------|----------|
-| **Tool error** | File missing, bad arguments | Return `is_error: true` with a clear message; the agent often self-corrects (Day 5) |
+| **Tool error** | File missing, bad arguments | Return an `error` result with a clear message; the agent often self-corrects (Day 5) |
 | **Agent error** | Calls a non-existent tool, loops | Validate, detect repeats, nudge, then stop |
 | **System error** | API down, rate limit, timeout | Retry with backoff (the SDK retries some automatically); then return `api_error` |
 
 ```ts
 try {
-  res = await client.messages.create({ ... });
+  res = await ai.models.generateContent({ ... });
 } catch (e) {
   return { answer: `API error: ${e.message}`, stopReason: "api_error", ... };
 }
@@ -208,13 +208,13 @@ try {
 | Workflow | Fixed sequence of steps you define; simpler than an agent |
 | Agent loop | Perceive → reason → act → observe → repeat |
 | Observation | The tool result fed back to the model |
-| Memory (short-term) | The `messages` array; grows each iteration |
+| Memory (short-term) | The `contents` array; grows each iteration |
 | Stop condition | Rule that ends the loop (done, cap, stuck, budget) |
 | Iteration limit | Max trips around the loop |
 | Repeated-call detection | Stops "same call again and again" |
 | Token budget | Max total tokens across the run |
 | Sandbox | Restricting tools (e.g. files) to a safe area |
-| `stop_reason` | `tool_use` = go on; `end_turn` = finished |
+| `response.functionCalls` | Present = go on; empty = finished |
 
 ---
 
@@ -223,8 +223,8 @@ try {
 1. **No iteration cap** → runaway cost. Always set one.
 2. **Cap only on iterations**, not tokens: history grows, so late iterations cost more.
 3. **Treating "max iterations reached" as success.** Report it.
-4. **Forgetting to append the assistant message** before the `tool_result` (the API rejects orphan results).
-5. **Throwing inside tools** instead of returning `is_error: true`.
+4. **Forgetting to append the model's turn** before the `functionResponse` (the API rejects orphan results).
+5. **Throwing inside tools** instead of returning the error to the model.
 6. **Huge tool outputs** that fill the context window.
 7. **Unsandboxed file/shell tools.** A model (or an injected instruction in a file!) can ask for `../../secrets`.
 8. **Too many tools / vague descriptions** → wrong choices that compound over iterations.
@@ -240,19 +240,19 @@ Build a basic agent loop from scratch with **3 tools** that can **select and exe
 **Steps**
 1. Setup from [`code/README.md`](code/README.md) (same packages as Day 5).
 2. Read [`code/tools.ts`](code/tools.ts): identify the 3 tools, the sandbox (`safePath`) and the never-throws `executeTool`.
-3. Read [`code/agent.ts`](code/agent.ts) and mark the four stages in the loop: perceive/reason (the API call), act (the tool loop), observe (`messages.push` results) and the **four stop conditions**.
+3. Read [`code/agent.ts`](code/agent.ts) and mark the four stages in the loop: perceive/reason (the API call), act (the tool loop), observe (`contents.push` results) and the **four stop conditions**.
 4. Run `npx tsx run.ts`. Expected shape:
 
 ```text
 GOAL: Read expenses.txt. Work out total spending, ...
 
-[iteration 1/6] stop_reason=tool_use tokens so far=...
+[iteration 1/6] tool calls=1 tokens so far=...
   act: read_file({"path":"expenses.txt"}) -> "Monthly expenses (INR)\nrent: 15000\n..."
-[iteration 2/6] stop_reason=tool_use ...
+[iteration 2/6] tool calls=1 ...
   act: calculator({"expression":"15000 + 6200 + 1800 + 2300 + 2500 + 900"}) -> {"result":28700}
 [iteration 3/6] ...
   act: calculator({"expression":"15000 / 28700 * 100"}) -> {"result":52.26...}
-[iteration 4/6] stop_reason=end_turn ...
+[iteration 4/6] tool calls=0 ...
 
 ==== RESULT ====
 stop reason : final_answer
@@ -309,7 +309,7 @@ For **Project 1 — Multimodal AI Assistant** (Phase 2, Day 4) design an optiona
 ## 📚 Further reading
 
 - Anthropic — *Building effective agents* (engineering article; workflows vs agents).
-- Anthropic docs — *Tool use with Claude* (the agentic loop, `stop_reason`, handling tool results).
+- Google AI docs — *Function calling with the Gemini API* (the tool loop and handling function results).
 - OpenAI — *A practical guide to building agents*.
 - Google — *Function calling with Gemini* docs.
 - OWASP — *Top 10 for LLM Applications* (excessive agency, prompt injection).

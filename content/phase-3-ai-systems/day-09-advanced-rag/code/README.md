@@ -5,14 +5,11 @@ Yesterday's pipeline, improved: **rewrite → metadata filter → hybrid search 
 ## Setup
 
 ```bash
-npm init -y
-npm pkg set type=module   # the scripts use ES modules (top-level await)
-npm i @anthropic-ai/sdk better-sqlite3 tsx
-npm i -D @types/better-sqlite3
-# PowerShell:  $env:ANTHROPIC_API_KEY = "sk-ant-..."
+npm install
+cp .env.example .env      # then put your GEMINI_API_KEY in .env (never commit it)
 ```
 
-Same packages as Day 8. Optional: `VOYAGE_API_KEY` for real semantic embeddings. Without it the offline toy embedder (shared words only) is used.
+Embeddings come from Gemini (`gemini-embedding-001`). Set `EMBEDDER=toy` for the offline toy embedder (shared words only).
 
 ## Files
 
@@ -22,7 +19,7 @@ Same packages as Day 8. Optional: `VOYAGE_API_KEY` for real semantic embeddings.
 | `chunker.ts` | Heading-aware chunks, overlap, contextual header, `loadItems()` |
 | `store.ts` | SQLite with metadata columns; filters in parameterized SQL |
 | `search.ts` | BM25 keyword, cosine semantic, hybrid with RRF |
-| `llm-steps.ts` | Query rewriting and LLM reranking (Haiku) |
+| `llm-steps.ts` | Query rewriting and LLM reranking (Gemini Flash-Lite) |
 | `ingest.ts` | Build `rag.db` (`CHUNK_SIZE`, `CHUNK_OVERLAP`) |
 | `ask.ts` | The full query pipeline with sources |
 | `eval.ts` | Hit@1, Hit@3, MRR by search mode and chunk size |

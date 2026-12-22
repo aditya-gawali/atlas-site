@@ -79,10 +79,10 @@ Different models produce vectors in different spaces, so their similarities are 
 
 </details>
 
-### 12. Does Claude generate embeddings?
+### 12. Where do embeddings come from?
 <details><summary>Show answer</summary>
 
-No. Anthropic's docs point to partners such as Voyage AI. Others include OpenAI, Google, Cohere, and local open-source models. Check provider docs for current options.
+From a separate embedding model, not the chat model. We use Gemini's `gemini-embedding-001`; others include OpenAI, Voyage AI, Cohere and local open-source models.
 
 </details>
 
@@ -114,7 +114,7 @@ Metadata filters, hybrid (keyword + vector) search, re-ranking, recency/importan
 
 </details>
 
-### 17. Spot the bug: the agent retrieves nothing relevant after you switch from the toy embedder to Voyage.
+### 17. Spot the bug: the agent retrieves nothing relevant after you switch from the toy embedder to Gemini embeddings.
 <details><summary>Show answer</summary>
 
 Old vectors were made by a different embedder. Re-embed the stored memories (or filter by embedder name, as `MemoryStore` does, and rebuild).

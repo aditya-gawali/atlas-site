@@ -1,0 +1,20 @@
+{
+  "name": "day-08-rag-fundamentals",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "ingest": "tsx ingest.ts",
+    "ask": "tsx ask.ts"
+  },
+  "dependencies": {
+    "@google/genai": "^3.12.0",
+    "better-sqlite3": "^12.0.0",
+    "dotenv": "^16.4.7"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.0",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.2"
+  }
+}

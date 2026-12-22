@@ -20,7 +20,7 @@
 
   <!-- input_schema -->
   <rect x="30" y="245" width="330" height="115" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-  <text x="46" y="270" font-size="15" font-weight="700" fill="#14532d">input_schema</text>
+  <text x="46" y="270" font-size="15" font-weight="700" fill="#14532d">parameters</text>
   <text x="46" y="295" font-size="14" font-family="Consolas, monospace" fill="#0f172a">{ type: "object",</text>
   <text x="46" y="317" font-size="14" font-family="Consolas, monospace" fill="#0f172a">  properties: { city: {type:"string"} },</text>
   <text x="46" y="339" font-size="14" font-family="Consolas, monospace" fill="#0f172a">  required: ["city"] }</text>

@@ -146,7 +146,7 @@ This is called **autoregressive generation**.
 | **temperature** (0 → ~1+) | Sharpens or flattens probabilities. Low = predictable, high = diverse | 0–0.3 facts, extraction, code · 0.7–1 brainstorming, creative writing |
 | **top-p** (nucleus, 0–1) | Only consider the smallest set of tokens whose probabilities add up to *p* | 0.9–1.0 default; lower = safer |
 | **top-k** | Only consider the *k* most likely tokens (not on every API) | Rarely tuned |
-| **max tokens** | **Hard limit on output length**. Cuts off mid-sentence if hit (`stop_reason: max_tokens`) | Set to what you need to control cost/latency |
+| **max tokens** | **Hard limit on output length**. Cuts off mid-sentence if hit (Gemini: `finishReason: MAX_TOKENS`) | Set to what you need to control cost/latency |
 | **stop sequences** | Strings that end generation | Structured outputs |
 
 💡 **Tip:** tune **one** of temperature or top-p, not both (many providers recommend this). Temperature 0 is *nearly* deterministic, not guaranteed identical.
@@ -226,9 +226,9 @@ Context window = system prompt + chat history + your question + documents + the 
 
 Files in [`code/`](code/README.md).
 
-1. **Setup** — `npm i @anthropic-ai/sdk tsx`, set `ANTHROPIC_API_KEY`.
-2. **First call** — run `01-hello.ts`. Read the **raw JSON** carefully: `content`, `stop_reason`, `usage`.
-3. **Truncation test** — set `max_tokens: 20`; confirm `stop_reason` becomes `max_tokens`.
+1. **Setup** — `npm install`, put `GEMINI_API_KEY` in `.env`.
+2. **First call** — run `01-hello.ts`. Read the **raw JSON** carefully: `candidates`, `finishReason`, `usageMetadata`.
+3. **Truncation test** — set `maxOutputTokens: 20`; confirm `finishReason` becomes `MAX_TOKENS`.
 4. **Temperature experiment** — run `02-temperature.ts`. Write down: which temperature gave identical answers? For which kind of prompt would you want that?
 5. **Different prompts** — try 3 prompt types (fact, creative, code) at temp 0 and 1. Note differences.
 6. **Token inspection** — run `03-count-tokens.ts`; fill this table in your notebook:
@@ -240,7 +240,7 @@ Files in [`code/`](code/README.md).
 | Hindi/other language | | | |
 
 **Stretch goals**
-- Add streaming (`client.messages.stream`) and print tokens as they arrive.
+- Add streaming (`ai.models.generateContentStream`) and print tokens as they arrive.
 - Create a `callLLM(prompt, {temperature, maxTokens})` helper that returns `{text, inputTokens, outputTokens}` — you will reuse it in Project 1.
 
 ## 🔗 Project 1 connection (1 h)

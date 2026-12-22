@@ -1,0 +1,19 @@
+{
+  "name": "day-01-llm-fundamentals",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "hello": "tsx 01-hello.ts",
+    "temperature": "tsx 02-temperature.ts",
+    "count-tokens": "tsx 03-count-tokens.ts"
+  },
+  "dependencies": {
+    "@google/genai": "^3.12.0",
+    "dotenv": "^16.4.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.2"
+  }
+}
