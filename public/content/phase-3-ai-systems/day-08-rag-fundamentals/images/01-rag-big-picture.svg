@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="800" height="340" fill="#f8fafc"/>
+  <text x="400" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Why RAG? The model only knows its training data</text>
+
+  <!-- without RAG -->
+  <rect x="20" y="50" width="760" height="105" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="40" y="76" font-size="16" font-weight="700" fill="#991b1b">Without RAG</text>
+  <rect x="40" y="92" width="150" height="48" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="115" y="121" text-anchor="middle" font-size="14" fill="#1e3a8a">Your question</text>
+  <rect x="270" y="92" width="150" height="48" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="345" y="121" text-anchor="middle" font-size="14" fill="#4c1d95">LLM (memory only)</text>
+  <rect x="500" y="92" width="260" height="48" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="630" y="121" text-anchor="middle" font-size="14" fill="#991b1b">Guess: outdated or invented</text>
+  <g stroke="#475569" stroke-width="2.5" marker-end="url(#arr)">
+    <line x1="190" y1="116" x2="268" y2="116"/>
+    <line x1="420" y1="116" x2="498" y2="116"/>
+  </g>
+
+  <!-- with RAG -->
+  <rect x="20" y="175" width="760" height="150" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="40" y="201" font-size="16" font-weight="700" fill="#14532d">With RAG</text>
+  <rect x="40" y="225" width="120" height="48" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="100" y="254" text-anchor="middle" font-size="14" fill="#1e3a8a">Question</text>
+  <rect x="200" y="225" width="150" height="48" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="275" y="254" text-anchor="middle" font-size="14" fill="#78350f">Search documents</text>
+  <rect x="390" y="225" width="150" height="48" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="465" y="247" text-anchor="middle" font-size="14" fill="#4c1d95">LLM + retrieved</text>
+  <text x="465" y="265" text-anchor="middle" font-size="14" fill="#4c1d95">text as context</text>
+  <rect x="580" y="225" width="180" height="48" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="670" y="247" text-anchor="middle" font-size="14" fill="#14532d">Grounded answer</text>
+  <text x="670" y="265" text-anchor="middle" font-size="14" fill="#14532d">with citations [1]</text>
+  <g stroke="#475569" stroke-width="2.5" marker-end="url(#arr)">
+    <line x1="160" y1="249" x2="198" y2="249"/>
+    <line x1="350" y1="249" x2="388" y2="249"/>
+    <line x1="540" y1="249" x2="578" y2="249"/>
+  </g>
+  <text x="400" y="306" text-anchor="middle" font-size="14" fill="#334155">Private, new or changing knowledge goes in the prompt at question time. No retraining needed.</text>
+</svg>

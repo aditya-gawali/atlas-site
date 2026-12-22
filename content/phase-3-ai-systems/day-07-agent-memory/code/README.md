@@ -4,6 +4,7 @@
 
 ```bash
 npm init -y
+npm pkg set type=module   # the scripts use ES modules (top-level await)
 npm i @anthropic-ai/sdk better-sqlite3 tsx
 npm i -D @types/better-sqlite3
 # PowerShell:  $env:ANTHROPIC_API_KEY = "sk-ant-..."

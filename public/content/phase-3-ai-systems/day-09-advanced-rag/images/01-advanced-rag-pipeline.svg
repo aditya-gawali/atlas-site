@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="800" height="420" fill="#f8fafc"/>
+  <text x="400" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Advanced RAG: better retrieval, same generation</text>
+
+  <!-- row 1 -->
+  <rect x="31" y="60" width="160" height="70" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="111" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">Question</text>
+  <text x="111" y="110" text-anchor="middle" font-size="14" fill="#1e3a8a">+ chat history</text>
+  <rect x="223" y="60" width="160" height="70" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="303" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="#4c1d95">1. Query rewrite</text>
+  <text x="303" y="110" text-anchor="middle" font-size="14" fill="#4c1d95">standalone query</text>
+  <rect x="415" y="60" width="160" height="70" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="495" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="#78350f">2. Metadata filter</text>
+  <text x="495" y="110" text-anchor="middle" font-size="14" fill="#78350f">dept = hr, year</text>
+  <g stroke="#475569" stroke-width="2.5" marker-end="url(#arr)">
+    <line x1="191" y1="95" x2="221" y2="95"/>
+    <line x1="383" y1="95" x2="413" y2="95"/>
+  </g>
+
+  <!-- row 2: two searches -->
+  <rect x="223" y="185" width="160" height="70" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="303" y="215" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">3a. Keyword</text>
+  <text x="303" y="235" text-anchor="middle" font-size="14" fill="#14532d">BM25, exact words</text>
+  <rect x="415" y="185" width="160" height="70" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="495" y="215" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">3b. Semantic</text>
+  <text x="495" y="235" text-anchor="middle" font-size="14" fill="#14532d">vectors, meaning</text>
+  <path d="M495,130 L495,150 L303,150 L303,183" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+  <path d="M495,130 L495,183" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- row 3 -->
+  <rect x="319" y="310" width="160" height="70" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="399" y="340" text-anchor="middle" font-size="14" font-weight="700" fill="#4c1d95">4. Fuse (RRF)</text>
+  <text x="399" y="360" text-anchor="middle" font-size="14" fill="#4c1d95">top 10</text>
+  <rect x="511" y="310" width="120" height="70" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="571" y="340" text-anchor="middle" font-size="14" font-weight="700" fill="#4c1d95">5. Rerank</text>
+  <text x="571" y="360" text-anchor="middle" font-size="14" fill="#4c1d95">top 3</text>
+  <rect x="663" y="310" width="120" height="70" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="723" y="340" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">6. LLM</text>
+  <text x="723" y="360" text-anchor="middle" font-size="14" fill="#1e3a8a">+ sources</text>
+  <g stroke="#475569" stroke-width="2.5" marker-end="url(#arr)">
+    <path d="M303,255 L303,285 L369,285 L369,308" fill="none"/>
+    <path d="M495,255 L495,285 L429,285 L429,308" fill="none"/>
+    <line x1="479" y1="345" x2="509" y2="345"/>
+    <line x1="631" y1="345" x2="661" y2="345"/>
+  </g>
+
+  <text x="31" y="340" font-size="14" fill="#334155">Each step is optional:</text>
+  <text x="31" y="362" font-size="14" fill="#334155">add it only if your</text>
+  <text x="31" y="384" font-size="14" fill="#334155">evaluation improves.</text>
+</svg>

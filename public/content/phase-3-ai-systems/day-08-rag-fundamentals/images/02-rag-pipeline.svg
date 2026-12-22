@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="800" height="420" fill="#f8fafc"/>
+  <text x="400" y="28" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">The RAG pipeline: ingest once, query many times</text>
+
+  <!-- ingestion lane -->
+  <text x="31" y="60" font-size="16" font-weight="700" fill="#14532d">A. Ingestion (offline, when documents change)</text>
+  <rect x="31" y="72" width="130" height="80" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="96" y="107" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">Documents</text>
+  <text x="96" y="127" text-anchor="middle" font-size="14" fill="#1e3a8a">load + clean</text>
+  <rect x="183" y="72" width="130" height="80" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="248" y="107" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">Chunk</text>
+  <text x="248" y="127" text-anchor="middle" font-size="14" fill="#1e3a8a">split + overlap</text>
+  <rect x="335" y="72" width="130" height="80" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="400" y="107" text-anchor="middle" font-size="14" font-weight="700" fill="#4c1d95">Embed</text>
+  <text x="400" y="127" text-anchor="middle" font-size="14" fill="#4c1d95">text to vector</text>
+  <rect x="487" y="72" width="282" height="80" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="628" y="107" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">Vector DB</text>
+  <text x="628" y="127" text-anchor="middle" font-size="14" fill="#14532d">text + vector + source (file, chunk)</text>
+  <g stroke="#475569" stroke-width="2.5" marker-end="url(#arr)">
+    <line x1="161" y1="112" x2="181" y2="112"/>
+    <line x1="313" y1="112" x2="333" y2="112"/>
+    <line x1="465" y1="112" x2="485" y2="112"/>
+  </g>
+
+  <!-- query lane -->
+  <text x="31" y="212" font-size="16" font-weight="700" fill="#1e3a8a">B. Query (online, every question)</text>
+  <rect x="31" y="224" width="130" height="80" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="96" y="259" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">Question</text>
+  <text x="96" y="279" text-anchor="middle" font-size="14" fill="#1e3a8a">from the user</text>
+  <rect x="183" y="224" width="130" height="80" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="248" y="259" text-anchor="middle" font-size="14" font-weight="700" fill="#4c1d95">Embed</text>
+  <text x="248" y="279" text-anchor="middle" font-size="14" fill="#4c1d95">same model</text>
+  <rect x="335" y="224" width="130" height="80" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="400" y="259" text-anchor="middle" font-size="14" font-weight="700" fill="#78350f">Search</text>
+  <text x="400" y="279" text-anchor="middle" font-size="14" fill="#78350f">top-k chunks</text>
+  <rect x="487" y="224" width="130" height="80" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="552" y="259" text-anchor="middle" font-size="14" font-weight="700" fill="#78350f">Build prompt</text>
+  <text x="552" y="279" text-anchor="middle" font-size="14" fill="#78350f">numbered sources</text>
+  <rect x="639" y="224" width="130" height="80" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="704" y="259" text-anchor="middle" font-size="14" font-weight="700" fill="#4c1d95">LLM</text>
+  <text x="704" y="279" text-anchor="middle" font-size="14" fill="#4c1d95">answers + cites</text>
+  <g stroke="#475569" stroke-width="2.5" marker-end="url(#arr)">
+    <line x1="161" y1="264" x2="181" y2="264"/>
+    <line x1="313" y1="264" x2="333" y2="264"/>
+    <line x1="465" y1="264" x2="485" y2="264"/>
+    <line x1="617" y1="264" x2="637" y2="264"/>
+  </g>
+
+  <!-- DB to search link -->
+  <path d="M628,152 L628,188 L400,188 L400,222" fill="none" stroke="#475569" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <text x="514" y="181" text-anchor="middle" font-size="14" fill="#0f172a">stored vectors</text>
+
+  <!-- answer -->
+  <line x1="704" y1="304" x2="704" y2="338" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+  <rect x="487" y="340" width="282" height="56" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="628" y="364" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">Answer with citations</text>
+  <text x="628" y="384" text-anchor="middle" font-size="14" fill="#14532d">"24 days [1]" + source list</text>
+</svg>

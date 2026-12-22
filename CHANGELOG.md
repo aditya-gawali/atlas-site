@@ -8,6 +8,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 - Added Day 05: Structured Outputs and Tool Calling
 - Added Day 06: Agent Fundamentals
 - Added Day 07: Agent Memory
+- Added Day 08: RAG Fundamentals
+- Added Day 09: Advanced RAG
 
 ## [0.1.0]
 
