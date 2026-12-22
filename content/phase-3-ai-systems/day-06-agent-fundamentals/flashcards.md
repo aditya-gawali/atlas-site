@@ -33,21 +33,21 @@ Perceive → reason → act → observe → repeat, until the model gives a fina
 ### 5. What does "perception" mean for an LLM agent?
 <details><summary>Show answer</summary>
 
-What the model sees this turn: the goal, the history so far and the latest tool results (the whole `messages` array).
+What the model sees this turn: the goal, the history so far and the latest tool results (the whole `contents` array).
 
 </details>
 
 ### 6. What are "reasoning" and "action" in the code?
 <details><summary>Show answer</summary>
 
-Reasoning = the model's response choosing a tool (or deciding to answer). Action = your code running the chosen tool and producing a `tool_result`.
+Reasoning = the model's response choosing a tool (or deciding to answer). Action = your code running the chosen tool and producing a `functionResponse`.
 
 </details>
 
 ### 7. What is an "observation"?
 <details><summary>Show answer</summary>
 
-The result of an action (the `tool_result`) that is fed back to the model so its next decision is better informed.
+The result of an action (the `functionResponse`) that is fed back to the model so its next decision is better informed.
 
 </details>
 
@@ -61,7 +61,7 @@ Workflow: you fix the steps in code. Agent: the model chooses the steps at run t
 ### 9. How does the loop know the agent has finished?
 <details><summary>Show answer</summary>
 
-The response contains no tool request (`stop_reason` is `end_turn`), so the model believes the goal is met and returns text.
+The response contains no `functionCall`, so the model believes the goal is met and returns text.
 
 </details>
 
@@ -100,17 +100,17 @@ No iteration cap. If the model keeps requesting tools the loop never ends and th
 
 </details>
 
-### 15. Spot the bug: the second API call fails with a `tool_result` that has no matching `tool_use`.
+### 15. Spot the bug: the second API call fails with a `functionResponse` that has no matching `functionCall`.
 <details><summary>Show answer</summary>
 
-The assistant message containing the `tool_use` block wasn't appended to `messages` before the `tool_result` message.
+The model's turn containing the `functionCall` wasn't appended to `contents` before the `functionResponse` turn.
 
 </details>
 
 ### 16. Name the three layers of error handling in an agent.
 <details><summary>Show answer</summary>
 
-Tool errors (return `is_error: true`), agent errors (unknown tool, loops: validate and detect), and system errors (API or network: retry with backoff, then stop with `api_error`).
+Tool errors (return an `error` result), agent errors (unknown tool, loops: validate and detect), and system errors (API or network: retry with backoff, then stop with `api_error`).
 
 </details>
 
@@ -138,7 +138,7 @@ A verification step: check the result with code (run the tests, validate the for
 ### 20. Scenario: the agent keeps calling `read_file("report.txt")` and the file doesn't exist. How should the system respond?
 <details><summary>Show answer</summary>
 
-The tool returns `is_error: true` with a helpful message ("not found; use list_files"). If the same call repeats, the repeat detector nudges, then stops with `repeated_call`.
+The tool returns an `error` result with a helpful message ("not found; use list_files"). If the same call repeats, the repeat detector nudges, then stops with `repeated_call`.
 
 </details>
 
@@ -147,7 +147,7 @@ The tool returns `is_error: true` with a helpful message ("not found; use list_f
 ## 🧩 Mini quiz (answers at bottom)
 
 1. True/False: An agent is just an LLM with a longer prompt.
-2. Which `stop_reason` tells you the model wants to use a tool?
+2. Which part of a response tells you the model wants to use a tool?
 3. Give two reasons the iteration limit alone is not enough.
 4. What should `run()` return besides the answer, so you can debug?
 5. When would you choose a workflow over an agent?
@@ -155,7 +155,7 @@ The tool returns `is_error: true` with a helpful message ("not found; use list_f
 <details><summary>Answers</summary>
 
 1. False — an agent is an LLM in a loop with tools, memory and stop conditions.
-2. `tool_use` (`end_turn` means it is finished).
+2. A `functionCall` part (none means it is finished).
 3. History grows each turn (token cost); the same call can repeat inside the limit; API errors; time limits (any two).
 4. The stop reason, iteration count and tokens used (and ideally a trace of the steps).
 5. When the steps are known in advance and predictability and cost matter more than flexibility.

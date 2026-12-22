@@ -1,5 +1,5 @@
 // Day 6 - Three tools for the agent: list_files, read_file (sandboxed to ./workspace) and calculator.
-import type Anthropic from "@anthropic-ai/sdk";
+import type { FunctionDeclaration } from "@google/genai";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { resolve, sep } from "node:path";
 import { z } from "zod";
@@ -65,8 +65,8 @@ const registry = {
   },
 };
 
-export const toolDefs: Anthropic.Tool[] = Object.entries(registry).map(([name, t]) => ({
-  name, description: t.description, input_schema: t.input_schema,
+export const toolDefs: FunctionDeclaration[] = Object.entries(registry).map(([name, t]) => ({
+  name, description: t.description, parametersJsonSchema: t.input_schema,
 }));
 
 // Never throws: every failure becomes an is_error result the agent can read and react to.

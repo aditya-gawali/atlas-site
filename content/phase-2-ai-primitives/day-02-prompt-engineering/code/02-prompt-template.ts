@@ -1,5 +1,5 @@
 // Day 2 - Reusable prompt template. Same idea as a function with named slots.
-import Anthropic from "@anthropic-ai/sdk";
+import { createGoogleClient, MODEL } from "./google-client";
 
 export interface PromptTemplate {
   role: string;
@@ -45,15 +45,16 @@ export const reviewAnalyzer: PromptTemplate = {
 
 // Only run the demo when executed directly (not when imported)
 if (process.argv[1]?.endsWith("02-prompt-template.ts")) {
-  const client = new Anthropic();
+  const client = createGoogleClient();
   const { system, user } = renderPrompt(reviewAnalyzer, "Fast delivery but the box was crushed.");
-  const r = await client.messages.create({
-    model: "claude-haiku-5-5",
-    max_tokens: 300,
-    temperature: 0,
-    system,
-    messages: [{ role: "user", content: user }],
+  const r = await client.models.generateContent({
+    model: MODEL,
+    contents: user,
+    config: {
+      maxOutputTokens: 300,
+      temperature: 0,
+      systemInstruction: system,
+    },
   });
-  const b = r.content[0];
-  console.log(b.type === "text" ? b.text : "");
+  console.log(r.text ?? "");
 }

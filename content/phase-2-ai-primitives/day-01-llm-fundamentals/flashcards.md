@@ -96,7 +96,7 @@ Sample only from the smallest set of tokens whose cumulative probability ≥ p (
 ### 14. What happens when `max_tokens` is reached?
 <details><summary>Show answer</summary>
 
-Generation **stops immediately**, possibly mid-sentence; `stop_reason` = `max_tokens`. It's a cutoff, not a "write shorter" instruction.
+Generation **stops immediately**, possibly mid-sentence; `finishReason` = `MAX_TOKENS`. It's a cutoff, not a "write shorter" instruction.
 
 </details>
 
@@ -124,7 +124,7 @@ Closed: easiest + top quality, pay per token, vendor controls it. Open: full con
 ### 18. 🕵️ Spot the bug: "My answer is cut off after 3 lines but I asked for a full essay."
 <details><summary>Show answer</summary>
 
-`max_tokens` is too small (check `stop_reason === "max_tokens"`). Raise it and/or ask for a specific length.
+`maxOutputTokens` is too small (check `finishReason === "MAX_TOKENS"`). Raise it and/or ask for a specific length.
 
 </details>
 

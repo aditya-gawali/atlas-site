@@ -1,9 +1,8 @@
 // Day 2 - Same task, five prompting styles. Compare quality AND cost.
 // TASK: turn a messy customer review into structured insight.
-import Anthropic from "@anthropic-ai/sdk";
+import { createGoogleClient, MODEL } from "./google-client";
 
-const client = new Anthropic();
-const MODEL = "claude-haiku-5-5";
+const client = createGoogleClient();
 
 const REVIEW =
   "Bought these earbuds for the gym. Sound is amazing but the left one stopped " +
@@ -50,16 +49,19 @@ sentiment ("positive"|"negative"|"mixed"), issues (string[]), summary (string, m
 ];
 
 for (const v of variants) {
-  const r = await client.messages.create({
+  const r = await client.models.generateContent({
     model: MODEL,
-    max_tokens: 500,
-    temperature: 0,
-    ...(v.system ? { system: v.system } : {}),
-    messages: [{ role: "user", content: v.user }],
+    contents: v.user,
+    config: {
+      maxOutputTokens: 500,
+      temperature: 0,
+      ...(v.system ? { systemInstruction: v.system } : {}),
+    },
   });
-  const block = r.content[0];
   console.log(`\n==== ${v.name} ====`);
-  console.log(block.type === "text" ? block.text.trim() : "");
-  console.log(`[tokens in=${r.usage.input_tokens} out=${r.usage.output_tokens}]`);
+  console.log(r.text?.trim() ?? "");
+  console.log(
+    `[tokens in=${r.usageMetadata?.promptTokenCount ?? 0} out=${r.usageMetadata?.candidatesTokenCount ?? 0}]`,
+  );
 }
 // NEXT: score each output in notes.md (accuracy / format / completeness / tokens).

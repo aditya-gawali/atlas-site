@@ -8,6 +8,8 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const notesRoot = resolve(process.argv[2] ?? join(root, ".."));
 const SKIP = new Set(["node_modules", ".next", "package-lock.json"]);
+// Never publish secrets or local data created by running the hands-on code.
+const isPrivate = (name) => (name.startsWith(".env") && name !== ".env.example") || /\.(db|log)$/.test(name);
 
 const slug = (s) => s.toLowerCase();
 const phases = readdirSync(notesRoot).filter(
@@ -35,7 +37,10 @@ for (const phase of phases) {
   );
   for (const day of days) {
     const daySlug = slug(day);
-    const filter = (p) => !SKIP.has(p.split(/[\\/]/).pop());
+    const filter = (p) => {
+      const name = p.split(/[\\/]/).pop();
+      return !SKIP.has(name) && !isPrivate(name);
+    };
     // markdown + code (images are served from /public instead)
     cpSync(join(src, day), join(contentOut, daySlug), {
       recursive: true,

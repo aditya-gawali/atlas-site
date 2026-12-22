@@ -1,43 +1,50 @@
-// Day 5 - The tool-calling loop: ask -> (tool_use -> run -> tool_result)* -> final answer.
-import Anthropic from "@anthropic-ai/sdk";
+// Day 5 - The tool-calling loop: ask -> (functionCall -> run -> functionResponse)* -> final answer.
+import type { Content, Part } from "@google/genai";
+import { createGoogleClient, MODEL } from "./gemini.ts";
 import { executeTool, toolDefs } from "./tools.ts";
 
-const client = new Anthropic(); // reads ANTHROPIC_API_KEY
-const MODEL = "claude-sonnet-5-5";
+const ai = createGoogleClient();
 const MAX_TURNS = 5; // safety cap so a confused model cannot loop forever
 
 const question = process.argv.slice(2).join(" ") ||
   "What's the weather in Pune? Also, what is the total of all of Priya's orders plus 18% GST?";
 console.log("USER:", question, "\n");
 
-const messages: Anthropic.MessageParam[] = [{ role: "user", content: question }];
+const contents: Content[] = [{ role: "user", parts: [{ text: question }] }];
 
 for (let turn = 1; turn <= MAX_TURNS; turn++) {
-  const res = await client.messages.create({
+  const res = await ai.models.generateContent({
     model: MODEL,
-    max_tokens: 1024,
-    system: "You are a helpful assistant. Use tools for weather, maths and order data. Never guess numbers.",
-    tools: toolDefs,
-    messages,
+    contents,
+    config: {
+      systemInstruction: "You are a helpful assistant. Use tools for weather, maths and order data. Never guess numbers.",
+      tools: [{ functionDeclarations: toolDefs }],
+      maxOutputTokens: 2048,
+    },
   });
-  console.log(`[turn ${turn}] stop_reason=${res.stop_reason} in=${res.usage.input_tokens} out=${res.usage.output_tokens}`);
+  const u = res.usageMetadata;
+  console.log(`[turn ${turn}] finish=${res.candidates?.[0]?.finishReason} in=${u?.promptTokenCount} out=${u?.candidatesTokenCount}`);
 
-  messages.push({ role: "assistant", content: res.content }); // keep the model's tool_use blocks in history
+  const content = res.candidates?.[0]?.content;
+  if (!content?.parts?.length) throw new Error("The model returned no content.");
+  contents.push(content); // push it unchanged: it can carry thought signatures the API needs back
 
-  if (res.stop_reason !== "tool_use") {
-    for (const block of res.content) if (block.type === "text") console.log("\nASSISTANT:", block.text);
+  const calls = res.functionCalls ?? [];
+  if (calls.length === 0) {
+    console.log("\nASSISTANT:", res.text);
     break;
   }
 
-  // The model may request several tools at once; answer each with a matching tool_use_id.
-  const results: Anthropic.ToolResultBlockParam[] = [];
-  for (const block of res.content) {
-    if (block.type !== "tool_use") continue;
-    const out = await executeTool(block.name, block.input);
-    console.log(`  -> ${block.name}(${JSON.stringify(block.input)}) ${out.is_error ? "ERROR" : "ok"}: ${out.content}`);
-    results.push({ type: "tool_result", tool_use_id: block.id, content: out.content, is_error: out.is_error });
+  // The model may request several tools at once; answer every one.
+  const results: Part[] = [];
+  for (const call of calls) {
+    const out = await executeTool(call.name ?? "", call.args);
+    console.log(`  -> ${call.name}(${JSON.stringify(call.args)}) ${out.is_error ? "ERROR" : "ok"}: ${out.content}`);
+    results.push({
+      functionResponse: { id: call.id, name: call.name, response: out.is_error ? { error: out.content } : { output: out.content } },
+    });
   }
-  messages.push({ role: "user", content: results }); // tool results go back as a USER message
+  contents.push({ role: "user", parts: results }); // tool results go back as a USER turn
 
   if (turn === MAX_TURNS) console.log("\nStopped: reached MAX_TURNS without a final answer.");
 }

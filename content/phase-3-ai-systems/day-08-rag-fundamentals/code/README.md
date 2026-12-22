@@ -5,14 +5,11 @@ Pipeline: **Documents → Chunks → Embeddings → Vector DB → Retrieval → 
 ## Setup
 
 ```bash
-npm init -y
-npm pkg set type=module   # the scripts use ES modules (top-level await)
-npm i @anthropic-ai/sdk better-sqlite3 tsx
-npm i -D @types/better-sqlite3
-# PowerShell:  $env:ANTHROPIC_API_KEY = "sk-ant-..."
+npm install
+cp .env.example .env      # then put your GEMINI_API_KEY in .env (never commit it)
 ```
 
-Same packages as Day 7. Optional real embeddings: set `VOYAGE_API_KEY` (check Voyage's docs for model names; override with `VOYAGE_MODEL`). Without it the offline **toy embedder** is used, which matches shared words rather than meaning.
+Embeddings come from Gemini (`gemini-embedding-001`). Set `EMBEDDER=toy` for the offline **toy embedder**, which matches shared words rather than meaning.
 
 ## Files
 
@@ -20,7 +17,7 @@ Same packages as Day 7. Optional real embeddings: set `VOYAGE_API_KEY` (check Vo
 |------|----------------|---------|
 | `docs/*.md` | **Documents**: three fictional Nimbus Labs policies (the model cannot know them) | — |
 | `chunker.ts` | **Chunks**: paragraph/sentence-aware splitting with overlap | (imported) |
-| `embeddings.ts` | **Embeddings**: toy or Voyage, plus `cosine()` | (imported) |
+| `embeddings.ts` | **Embeddings**: Gemini or toy, plus `cosine()` | (imported) |
 | `vector-store.ts` | **Vector DB**: SQLite table of chunks + vectors + source | (imported) |
 | `ingest.ts` | Runs load → chunk → embed → store (skips unchanged files) | `npx tsx ingest.ts` |
 | `ask.ts` | **Retrieval → LLM**: search, numbered sources, answer with citations | `npx tsx ask.ts "your question"` |
@@ -42,6 +39,6 @@ Expected facts: 24 days with 8 carried over; 8,000 INR per night; more than 14 d
 - `RETRIEVED` lists chunk ids and similarity scores *before* the LLM is called. If the right chunk is missing here, no prompt can fix it: tune chunking, `TOP_K`, `MIN_SIM` or the embedder.
 - `SOURCES CITED` maps each `[n]` in the answer back to a file and chunk, and warns about citations that don't exist.
 - Edit a document and re-run `ingest.ts`: only the changed file is re-embedded. `rag.db` is a cache; delete it to start over. Don't commit it.
-- Environment knobs: `TOP_K`, `MIN_SIM`, `MODEL`, `RAG_DB`.
+- Environment knobs: `TOP_K`, `MIN_SIM`, `GEMINI_MODEL`, `RAG_DB`.
 
 > Model ids and SDK details change: check the provider docs if a call fails.

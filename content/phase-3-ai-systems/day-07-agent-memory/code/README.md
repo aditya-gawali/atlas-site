@@ -3,23 +3,20 @@
 ## Setup
 
 ```bash
-npm init -y
-npm pkg set type=module   # the scripts use ES modules (top-level await)
-npm i @anthropic-ai/sdk better-sqlite3 tsx
-npm i -D @types/better-sqlite3
-# PowerShell:  $env:ANTHROPIC_API_KEY = "sk-ant-..."
+npm install
+cp .env.example .env      # then put your GEMINI_API_KEY in .env (never commit it)
 ```
 
 - Node 20+ recommended. `better-sqlite3` ships prebuilt binaries for common platforms; if the install tries to compile and fails (Windows without build tools), see the stretch goal about `node:sqlite` or use WSL/Docker.
-- **Optional real embeddings:** Anthropic has no embedding model, so the code uses a free offline **toy embedder** by default. For true semantic search set a [Voyage AI](https://www.voyageai.com) key: `$env:VOYAGE_API_KEY = "..."` (model names change: check their docs; override with `VOYAGE_MODEL`).
+- **Embeddings:** the code uses Gemini's `gemini-embedding-001` by default (override with `GEMINI_EMBED_MODEL`). Set `EMBEDDER=toy` for the offline **toy embedder**, which matches shared words only.
 
 ## Files
 
 | File | Purpose | Command |
 |------|---------|---------|
-| `embeddings.ts` | `Embedder` interface, toy embedder, Voyage embedder, `cosine()` | (imported) |
+| `embeddings.ts` | `Embedder` interface, Gemini embedder, toy embedder, `cosine()` | (imported) |
 | `memory-store.ts` | SQLite store: facts + vectors, ranked search, dedupe, chat log | (imported) |
-| `agent.ts` | `chat()`: retrieve memories → prompt → Claude (+ `save_memory`/`search_memory` tools) → log turn | (imported) |
+| `agent.ts` | `chat()`: retrieve memories → prompt → Gemini (+ `save_memory`/`search_memory` tools) → log turn | (imported) |
 | `00-embedding-demo.ts` | Prints a similarity matrix so you can *see* embeddings | `npx tsx 00-embedding-demo.ts` |
 | `chat.ts` | Interactive chat that persists to `memory.db` | `npx tsx chat.ts` |
 

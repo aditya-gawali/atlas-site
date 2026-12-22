@@ -19,5 +19,5 @@ vectors.forEach((a, i) => console.log(`${i + 1}: ` + vectors.map((b) => cosine(a
 sentences.forEach((s, i) => console.log(`  ${i + 1} = ${s}`));
 
 // EXPECT: 1~2 and 3~4 should be the most similar pairs.
-// With the toy embedder 1~2 is fine (shared words) but 3~4 ("dog" vs "puppy") is NOT:
-// it only sees words. Set VOYAGE_API_KEY and run again to see real semantic similarity.
+// Now run again with the toy embedder (PowerShell: $env:EMBEDDER = "toy"): 1~2 is still fine
+// (shared words) but 3~4 ("dog" vs "puppy") is NOT, because it only sees words.

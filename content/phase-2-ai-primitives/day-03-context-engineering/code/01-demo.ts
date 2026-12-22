@@ -1,9 +1,10 @@
 // Day 3 - Demo: tiny budget so you can SEE summarization and trimming happen.
+import "dotenv/config";
 import { HistoryManager } from "./history-manager.ts";
 
 const chat = new HistoryManager({
   system: "You are a friendly travel-planning assistant. Keep answers under 60 words.",
-  model: "claude-haiku-5-5",
+  model: "gemini-2.5-flash-lite",
   maxInputTokens: 450, // deliberately small - raise it later and compare
   maxOutputTokens: 150,
   keepRecent: 4,
@@ -22,7 +23,7 @@ for (const t of turns) {
   console.log(`\nUSER: ${t}`);
   const { text, usage, estimatedPromptTokens } = await chat.chat(t);
   console.log(`BOT : ${text}`);
-  console.log(`  [est. prompt tokens: ${estimatedPromptTokens} | real in/out: ${usage.input_tokens}/${usage.output_tokens}]`);
+  console.log(`  [est. prompt tokens: ${estimatedPromptTokens} | real in/out: ${usage?.promptTokenCount ?? "n/a"}/${usage?.candidatesTokenCount ?? "n/a"}]`);
 }
 
 console.log("\n=== FINAL SUMMARY HELD BY THE MANAGER ===\n" + chat.getSummary());

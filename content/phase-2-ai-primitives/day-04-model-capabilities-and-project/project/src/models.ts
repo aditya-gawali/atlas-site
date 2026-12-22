@@ -3,9 +3,9 @@
 // They are 0 on purpose: prices change, so don't trust numbers copied into code.
 
 export const MODELS = {
-  fast:     { id: "claude-haiku-5-5",  label: "Haiku 5.5  (small, fast, cheap)", inPerM: 0, outPerM: 0 },
-  balanced: { id: "claude-sonnet-5-5", label: "Sonnet 5.5 (balanced)",           inPerM: 0, outPerM: 0 },
-  smart:    { id: "claude-opus-5-5",   label: "Opus 5.5   (largest, smartest)",  inPerM: 0, outPerM: 0 },
+  fast:     { id: "gemini-3.5-flash-lite",  label: "Flash-Lite (small, fast, cheap)", inPerM: 0, outPerM: 0 },
+  balanced: { id: "gemini-3.5-flash",       label: "Flash      (balanced)",           inPerM: 0, outPerM: 0 },
+  smart:    { id: "gemini-3.1-pro-preview", label: "Pro        (largest, smartest)",  inPerM: 0, outPerM: 0 },
 } as const;
 
 export type ModelKey = keyof typeof MODELS;

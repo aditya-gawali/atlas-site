@@ -146,7 +146,7 @@ An **embedding** is a list of numbers (a **vector**, often hundreds to thousands
 
 ⚠️ **Always use the same embedding model** for writing and reading. Vectors from different models live in different "spaces" and can't be compared (our store records `embedder` per row and ignores mismatches). Changing models means **re-embedding everything**.
 
-> 💡 Today's default `toyEmbedder` only hashes words, so it matches **shared words**, not meaning ("dog" ≠ "puppy"). It lets you run everything offline and shows *why* real embeddings matter. Set `VOYAGE_API_KEY` and run `00-embedding-demo.ts` again to see the difference.
+> 💡 The code uses Gemini embeddings by default. The `toyEmbedder` only hashes words, so it matches **shared words**, not meaning ("dog" ≠ "puppy"). Run `00-embedding-demo.ts` once normally and once with `EMBEDDER=toy` to see why real embeddings matter.
 
 **Why it matters:** keyword search misses paraphrases ("car" vs "automobile"). Embedding search finds them. This is also the core of RAG (retrieval-augmented generation).
 
@@ -267,8 +267,8 @@ What a vector DB adds beyond "a table with a vector column": ANN indexes, **meta
 Build an agent that **remembers previous conversations**, **stores memory in a database** and **retrieves relevant memories** for future questions.
 
 **Steps**
-1. Setup from [`code/README.md`](code/README.md) (`@anthropic-ai/sdk`, `better-sqlite3`, `tsx`; optional `VOYAGE_API_KEY`).
-2. Warm-up: run [`code/00-embedding-demo.ts`](code/00-embedding-demo.ts). Note which sentence pairs score highest. With the toy embedder "dog" vs "puppy" is low: that is the lesson.
+1. Setup from [`code/README.md`](code/README.md) (`npm install`, `GEMINI_API_KEY` in `.env`).
+2. Warm-up: run [`code/00-embedding-demo.ts`](code/00-embedding-demo.ts). Note which sentence pairs score highest. Run it again with `EMBEDDER=toy`: "dog" vs "puppy" drops. That is the lesson.
 3. Read [`code/memory-store.ts`](code/memory-store.ts): find the schema, `add` (with dedupe), `rank` (the scoring formula) and the conversation-log functions.
 4. Read [`code/agent.ts`](code/agent.ts): find the three memory moves per turn — **retrieve**, **answer (+ optional save)**, **log**.
 5. **Session 1** — `npx tsx code/chat.ts`:
@@ -296,7 +296,7 @@ agent> Here's a loop in TypeScript: ...
 ```
 
 **Stretch goals**
-- ⭐ Set `VOYAGE_API_KEY`, delete `memory.db`, re-run steps 5–6 and ask a *paraphrased* question ("which programming language do I like?"). Compare retrieval scores against the toy embedder.
+- ⭐ Set `EMBEDDER=toy`, delete `memory.db`, re-run steps 5–6 and ask a *paraphrased* question ("which programming language do I like?"). Compare retrieval scores against Gemini embeddings.
 - ⭐ Add an **extraction pass**: after each turn call Claude Haiku to extract 0–3 facts from the last exchange and save them.
 - ⭐ Add a **`/summary`** command that summarizes the last 20 messages into one episodic memory.
 - ⭐ Add **memory expiry**: delete memories unused for 90 days with importance < 0.3.

@@ -1,6 +1,6 @@
 // Day 7 - MemoryStore: long-term memory (facts + embeddings) and conversation memory (chat log) in SQLite.
 import Database from "better-sqlite3";
-import type Anthropic from "@anthropic-ai/sdk";
+import type { Content } from "@google/genai";
 import { cosine, type Embedder } from "./embeddings.ts";
 
 export interface Memory { id: number; text: string; importance: number; similarity: number; score: number }
@@ -39,7 +39,7 @@ export class MemoryStore {
   }
 
   async add(text: string, importance = 0.5): Promise<{ id: number; duplicate: boolean }> {
-    const dup = (await this.rank(text, 1, 0.9))[0]; // near-identical memory already stored?
+    const dup = (await this.rank(text, 1, 0.95))[0]; // near-identical memory already stored? (tune per embedder)
     if (dup) return { id: dup.id, duplicate: true };
     const [emb] = await this.embedder.embed([text]);
     const info = this.db
@@ -48,7 +48,8 @@ export class MemoryStore {
     return { id: Number(info.lastInsertRowid), duplicate: false };
   }
 
-  async search(query: string, k = 4, minSim = 0.2): Promise<Memory[]> {
+  // Real embeddings score even unrelated text fairly high, so their cut-off is higher than the toy one.
+  async search(query: string, k = 4, minSim = this.embedder.name.startsWith("toy") ? 0.2 : 0.55): Promise<Memory[]> {
     const hits = await this.rank(query, k, minSim);
     const touch = this.db.prepare("UPDATE memories SET uses = uses + 1, last_used = ? WHERE id = ?");
     for (const h of hits) touch.run(Date.now(), h.id);
@@ -65,10 +66,10 @@ export class MemoryStore {
     ins.run("assistant", assistant, Date.now());
   }
 
-  recentMessages(n = 8): Anthropic.MessageParam[] {
-    const rows = this.db.prepare("SELECT role, content FROM messages ORDER BY id DESC LIMIT ?").all(n).reverse() as Anthropic.MessageParam[];
+  recentMessages(n = 8): Content[] {
+    const rows = this.db.prepare("SELECT role, content FROM messages ORDER BY id DESC LIMIT ?").all(n).reverse() as { role: string; content: string }[];
     while (rows.length && rows[0].role !== "user") rows.shift(); // history must start with a user message
-    return rows;
+    return rows.map((r) => ({ role: r.role === "assistant" ? "model" : "user", parts: [{ text: r.content }] }));
   }
 
   clearMessages() { this.db.exec("DELETE FROM messages"); }

@@ -26,28 +26,28 @@ Describing the shape of JSON (types, required keys, enums). It tells the model w
 ### 4. Does the model execute the function it "calls"?
 <details><summary>Show answer</summary>
 
-No. It only emits a `tool_use` block (name + arguments). **Your app** runs the function and sends the result back.
+No. It only emits a `functionCall` (name + args). **Your app** runs the function and sends the result back.
 
 </details>
 
 ### 5. Put the tool-calling steps in order.
 <details><summary>Show answer</summary>
 
-1. Send question + tool definitions → 2. Model returns `tool_use` → 3. Validate args and run the tool → 4. Send `tool_result` → 5. Model writes the final answer (or asks for another tool).
+1. Send question + tool definitions → 2. Model returns `functionCall` → 3. Validate args and run the tool → 4. Send `functionResponse` → 5. Model writes the final answer (or asks for another tool).
 
 </details>
 
-### 6. What does `stop_reason: "tool_use"` mean? And `"end_turn"`?
+### 6. How do you know whether Gemini wants a tool or has finished?
 <details><summary>Show answer</summary>
 
-`tool_use` = the model is waiting for you to run tools. `end_turn` = it has finished its answer.
+If `response.functionCalls` has entries, it is waiting for you to run them. If it is empty, the text is the final answer.
 
 </details>
 
 ### 7. What are the three parts of a tool definition?
 <details><summary>Show answer</summary>
 
-`name`, `description` and `input_schema` (a JSON Schema describing the arguments).
+`name`, `description` and `parametersJsonSchema` (a JSON Schema describing the arguments).
 
 </details>
 
@@ -61,11 +61,11 @@ The **description** (plus clear names). It should say what the tool does, what i
 ### 9. How does an LLM "choose" a tool?
 <details><summary>Show answer</summary>
 
-It predicts tokens. Trained on tool-use examples, it finds a `tool_use` block likely when the request matches a tool's description and needs something it can't do itself (live data, exact maths, private data).
+It predicts tokens. Trained on tool-use examples, it finds a function call likely when the request matches a tool's description and needs something it can't do itself (live data, exact maths, private data).
 
 </details>
 
-### 10. What do `auto`, `any`, a named tool and `none` do in `tool_choice`?
+### 10. What do the modes `AUTO`, `ANY`, `ANY` with allowed names, and `NONE` do?
 <details><summary>Show answer</summary>
 
 `auto`: model decides. `any`: must call some tool. Named tool: must call that tool (handy for structured output). `none`: must not call tools.
@@ -96,21 +96,21 @@ SQL injection. Use **parameterized queries**: `db.prepare("... WHERE customer = 
 ### 14. A tool throws "City not found". What should your loop do?
 <details><summary>Show answer</summary>
 
-Catch it and return a `tool_result` with `is_error: true` and the message. The model can then retry with a different spelling or tell the user. Don't crash the loop.
+Catch it and return a `functionResponse` with `{ error: message }`. The model can then retry with a different spelling or tell the user. Don't crash the loop.
 
 </details>
 
-### 15. The model returns 2 `tool_use` blocks in one reply. What must you send back?
+### 15. The model returns 2 `functionCall` parts in one reply. What must you send back?
 <details><summary>Show answer</summary>
 
-Two `tool_result` blocks (in one user message), each with the matching `tool_use_id`. Every tool call needs an answer.
+Two `functionResponse` parts (in one user turn), each with the matching `id` and `name`. Every tool call needs an answer.
 
 </details>
 
-### 16. Spot the bug: the 2nd API call fails with a message about a `tool_result` with no matching `tool_use`.
+### 16. Spot the bug: the 2nd API call fails because a `functionResponse` has no matching `functionCall`.
 <details><summary>Show answer</summary>
 
-You didn't append the assistant's message (containing the `tool_use` block) to `messages` before adding the `tool_result`. Keep both in history.
+You didn't append the model's turn (containing the `functionCall`) to `contents` before adding the `functionResponse`. Keep both in history.
 
 </details>
 
@@ -131,7 +131,7 @@ Every definition costs input tokens on every request, and many similar tools mak
 ### 19. Scenario: the user asks "What's 18% of 2,499?" and the model answers directly with a slightly wrong number. How do you fix it?
 <details><summary>Show answer</summary>
 
-Make the calculator description explicit ("ALWAYS use this for maths") and/or add it to the system prompt; LLMs are unreliable at exact arithmetic. As a last resort use `tool_choice: any`.
+Make the calculator description explicit ("ALWAYS use this for maths") and/or add it to the system prompt; LLMs are unreliable at exact arithmetic. As a last resort use mode `ANY`.
 
 </details>
 
@@ -147,7 +147,7 @@ Least privilege (prefer read-only tools), validate the ID, **ask the user for co
 ## 🧩 Mini quiz (answers at bottom)
 
 1. True/False: The model runs the tool and returns the result.
-2. Which field of `tool_result` marks a failure?
+2. Which key of a `functionResponse.response` marks a failure?
 3. Name two ways model-produced arguments can be wrong.
 4. How do you force the model to answer in your JSON shape?
 5. Where do tool results go in the message list: assistant message or user message?
@@ -155,10 +155,10 @@ Least privilege (prefer read-only tools), validate the ID, **ask the user for co
 <details><summary>Answers</summary>
 
 1. False — your app runs it.
-2. `is_error: true`.
+2. `error`.
 3. Missing required field, wrong type, invented enum value, out-of-range number, injection payload (any two).
-4. Define a tool with that schema and set `tool_choice` to that tool (or use the provider's JSON-schema output mode), then validate.
-5. A **user** message (containing `tool_result` blocks).
+4. Use the JSON-schema output mode (`responseJsonSchema`), or force a function call with that schema, then validate.
+5. A **user** turn (containing `functionResponse` parts).
 
 </details>
 

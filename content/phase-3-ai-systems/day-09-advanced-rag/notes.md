@@ -115,7 +115,7 @@ Query: "NL-4012"            -> keyword: exact hit.   semantic: may rank NL-5003 
 Query: "my laptop got taken" -> keyword: weak.        semantic: finds "lost or stolen devices".
 ```
 
-> 📌 Today's **toy embedder** only sees words, so it can't show the semantic strengths. Set `VOYAGE_API_KEY` to see the difference.
+> 📌 The **toy embedder** (`EMBEDDER=toy`) only sees words, so it can't show the semantic strengths. The default Gemini embeddings do.
 
 **Why it matters:** each method fails where the other succeeds, which leads to the next section.
 

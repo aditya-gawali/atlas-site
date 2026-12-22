@@ -1,6 +1,6 @@
 // Day 9 - Retrieval evaluation: compare search modes and chunk sizes with Hit@1, Hit@3 and MRR.
-// Usage: npx tsx eval.ts            (no Claude calls)
-//        npx tsx eval.ts --rerank   (adds hybrid+rerank; calls Claude once per question)
+// Usage: npx tsx eval.ts            (embedding calls only; none with EMBEDDER=toy)
+//        npx tsx eval.ts --rerank   (adds hybrid+rerank; calls Gemini once per question)
 import { loadItems, type Item } from "./chunker.ts";
 import { getEmbedder } from "./embeddings.ts";
 import { search, type Mode } from "./search.ts";

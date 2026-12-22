@@ -142,7 +142,7 @@ input budget      = 198,000
 
 **Practical rules**
 - Set a **target** well below the window (e.g. 50–70 %) — cheaper and more accurate.
-- Count tokens with the provider's counter (`messages.countTokens`) or estimate `chars / 4`.
+- Count tokens with the provider's counter (`ai.models.countTokens`) or estimate `chars / 4`.
 - Give each component a **cap** (e.g. max 3 retrieved chunks).
 - Always **reserve output tokens**.
 - Log usage per request so you can see where tokens go.
@@ -200,7 +200,7 @@ Code: [`code/history-manager.ts`](code/history-manager.ts) · demo: [`code/01-de
 3. **Test memory:** does the final answer still know the budget and preferences? If not, improve the summarization prompt.
 4. **Token-limit handling:** set `maxInputTokens: 120` and confirm the hard-trim fallback works without crashing.
 5. **Extend (pick two):**
-   - Replace `estimateTokens` with `client.messages.countTokens`.
+   - Replace `estimateTokens` with `ai.models.countTokens`.
    - Add **pinned facts** (never summarized) as a separate list.
    - Add `exportState()` / `importState()` to save the conversation to a JSON file.
    - Show a live "context usage bar" in the console (`used / budget`).

@@ -1,12 +1,16 @@
 # Day 3 — Hands-on code
 
-Same setup as Day 1 (`@anthropic-ai/sdk`, `tsx`, `ANTHROPIC_API_KEY`).
+The demo uses the Google Gen AI SDK and the Gemini API.
 
-| File | Purpose | Command |
-|------|---------|---------|
-| `history-manager.ts` | `HistoryManager` class: history + rolling summary + token-limit handling | (imported) |
-| `01-demo.ts` | Chat demo with a tiny token budget so summarization triggers quickly | `npx tsx 01-demo.ts` |
+1. Install Node.js 22.18 or later and run `npm install`.
+2. Copy `.env.example` to `.env` and set `GEMINI_API_KEY` to a key from [Google AI Studio](https://aistudio.google.com/apikey). Keep this key private.
+3. Run `npm run demo`. Use `npm run build` to type-check and compile the project to `dist`.
 
-Watch the console: it prints the estimated token usage per turn and says when old turns are summarized. Then increase `maxInputTokens` and compare.
+| File | Purpose |
+|------|---------|
+| `history-manager.ts` | History, rolling summary, and token-limit handling |
+| `01-demo.ts` | Chat demo with a tiny token budget to trigger summarization |
 
-> `estimateTokens` is a rough `chars / 4` guess. For exact counts use `client.messages.countTokens` (see Day 1).
+Watch the console for estimated and actual token usage and summarization. Then increase `maxInputTokens` and compare.
+
+`estimateTokens` is a rough `chars / 4` guess, not an exact token count. The budget excludes output tokens and is not guaranteed if the newest message alone exceeds it.

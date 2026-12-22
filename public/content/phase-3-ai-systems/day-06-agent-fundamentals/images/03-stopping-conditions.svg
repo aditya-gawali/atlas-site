@@ -5,7 +5,7 @@
   <!-- row 1 -->
   <rect x="30" y="55" width="740" height="62" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
   <text x="50" y="82" font-size="16" font-weight="700" fill="#14532d">1. Goal reached</text>
-  <text x="50" y="104" font-size="14" fill="#14532d">The model replies with text and no tool request (stop_reason = end_turn). The happy path.</text>
+  <text x="50" y="104" font-size="14" fill="#14532d">The model replies with text and no function call. The happy path.</text>
 
   <!-- row 2 -->
   <rect x="30" y="130" width="740" height="62" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
