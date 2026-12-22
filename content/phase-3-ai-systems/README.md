@@ -13,8 +13,9 @@
 | 7 | Agent Memory | [notes](Day-07-Agent-Memory/notes.md) | [cards](Day-07-Agent-Memory/flashcards.md) | [code](Day-07-Agent-Memory/code/README.md) |
 | 8 | RAG Fundamentals | [notes](Day-08-RAG-Fundamentals/notes.md) | [cards](Day-08-RAG-Fundamentals/flashcards.md) | [code](Day-08-RAG-Fundamentals/code/README.md) |
 | 9 | Advanced RAG | [notes](Day-09-Advanced-RAG/notes.md) | [cards](Day-09-Advanced-RAG/flashcards.md) | [code](Day-09-Advanced-RAG/code/README.md) |
+| 10 | AI Workflow Patterns | [notes](Day-10-AI-Workflow-Patterns/notes.md) | [cards](Day-10-AI-Workflow-Patterns/flashcards.md) | [code](Day-10-AI-Workflow-Patterns/code/README.md) |
 
-Days 10–14 will be added as they are generated.
+Days 11–14 will be added as they are generated.
 
 ## How each day folder is organised
 

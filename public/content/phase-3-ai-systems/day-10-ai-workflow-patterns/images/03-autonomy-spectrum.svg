@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="800" height="320" fill="#f8fafc"/>
+  <text x="400" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">How much freedom should the model have?</text>
+
+  <rect x="30" y="60" width="230" height="140" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <rect x="285" y="60" width="230" height="140" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <rect x="540" y="60" width="230" height="140" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <g font-size="14" text-anchor="middle" fill="#0f172a">
+    <text x="145" y="88" font-size="16" font-weight="700">Single LLM call</text>
+    <text x="145" y="118">one prompt, one answer</text><text x="145" y="143">cheapest, fastest</text><text x="145" y="168">easy to test</text>
+    <text x="400" y="88" font-size="16" font-weight="700">Workflow</text>
+    <text x="400" y="118">your code sets the path</text><text x="400" y="143">predictable cost</text><text x="400" y="168">checks between steps</text>
+    <text x="655" y="88" font-size="16" font-weight="700">Autonomous agent</text>
+    <text x="655" y="118">model sets the path</text><text x="655" y="143">flexible, open-ended</text><text x="655" y="168">harder to predict</text>
+  </g>
+
+  <line x1="40" y1="230" x2="760" y2="230" stroke="#475569" stroke-width="3" marker-end="url(#arr)"/>
+  <text x="400" y="255" text-anchor="middle" font-size="14" fill="#334155">more flexibility, but also more cost, latency and risk</text>
+
+  <rect x="30" y="270" width="740" height="36" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="400" y="293" text-anchor="middle" font-size="14" fill="#1e3a8a">Start at the left. Move right only when the simpler option demonstrably fails.</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="800" height="440" fill="#f8fafc"/>
+  <text x="400" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Today's workflow: a support request desk</text>
+
+  <rect x="230" y="50" width="150" height="50" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="305" y="80" text-anchor="middle" font-size="14" fill="#1e3a8a">Customer message</text>
+  <rect x="420" y="50" width="150" height="50" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="495" y="80" text-anchor="middle" font-size="14" fill="#4c1d95">Classify (+ check)</text>
+  <line x1="380" y1="75" x2="418" y2="75" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- router bus -->
+  <path d="M495,100 L495,125" fill="none" stroke="#475569" stroke-width="2.5"/>
+  <line x1="100" y1="125" x2="700" y2="125" stroke="#475569" stroke-width="2.5"/>
+  <g stroke="#475569" stroke-width="2.5" marker-end="url(#arr)">
+    <line x1="100" y1="125" x2="100" y2="153"/><line x1="300" y1="125" x2="300" y2="153"/><line x1="500" y1="125" x2="500" y2="153"/><line x1="700" y1="125" x2="700" y2="153"/>
+  </g>
+
+  <g fill="#dcfce7" stroke="#16a34a" stroke-width="2">
+    <rect x="20" y="155" width="160" height="80" rx="10"/><rect x="220" y="155" width="160" height="80" rx="10"/>
+  </g>
+  <rect x="420" y="155" width="160" height="80" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <rect x="620" y="155" width="160" height="80" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <g font-size="14" text-anchor="middle" fill="#0f172a">
+    <text x="100" y="182" font-weight="700">Order status</text><text x="100" y="204">3 lookups in</text><text x="100" y="222">parallel</text>
+    <text x="300" y="182" font-weight="700">Tech support</text><text x="300" y="204">draft, critique,</text><text x="300" y="222">revise</text>
+    <text x="500" y="182" font-weight="700">General</text><text x="500" y="204">single LLM</text><text x="500" y="222">call</text>
+    <text x="700" y="182" font-weight="700">Refund</text><text x="700" y="204">sequential steps</text><text x="700" y="222">+ approval</text>
+  </g>
+
+  <!-- refund chain -->
+  <line x1="700" y1="235" x2="700" y2="263" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+  <rect x="620" y="265" width="160" height="44" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="700" y="292" text-anchor="middle" font-size="14" fill="#1e3a8a">Policy check (code)</text>
+  <line x1="700" y1="309" x2="700" y2="335" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+  <rect x="620" y="337" width="160" height="44" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
+  <text x="700" y="364" text-anchor="middle" font-size="14" font-weight="700" fill="#991b1b">HUMAN approves?</text>
+  <line x1="620" y1="359" x2="542" y2="359" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="581" y="349" text-anchor="middle" font-size="14" fill="#14532d">yes</text>
+  <rect x="380" y="337" width="160" height="44" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="460" y="364" text-anchor="middle" font-size="14" fill="#14532d">Issue refund once</text>
+  <text x="620" y="405" font-size="14" fill="#991b1b">no: nothing happens</text>
+
+  <rect x="20" y="265" width="330" height="140" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <g font-size="14" fill="#713f12">
+    <text x="36" y="292" font-weight="700">Who decides what</text>
+    <text x="36" y="318">The model: intent, wording, critique</text>
+    <text x="36" y="342">The code: routes, rules, amounts, access</text>
+    <text x="36" y="366">The human: money-moving actions</text>
+    <text x="36" y="390">Unsure classification goes to a person</text>
+  </g>
+</svg>
