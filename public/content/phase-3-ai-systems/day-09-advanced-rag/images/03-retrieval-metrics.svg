@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="800" height="340" fill="#f8fafc"/>
+  <text x="400" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Measuring retrieval: where did the right chunk land?</text>
+
+  <g font-size="15" font-weight="700" fill="#334155" text-anchor="middle">
+    <text x="190" y="68">Rank 1</text><text x="320" y="68">Rank 2</text><text x="450" y="68">Rank 3</text>
+    <text x="580" y="68">Hit@1</text><text x="650" y="68">Hit@3</text><text x="730" y="68">1/rank</text>
+  </g>
+  <g font-size="15" font-weight="700" fill="#0f172a">
+    <text x="30" y="110">Question 1</text><text x="30" y="160">Question 2</text><text x="30" y="210">Question 3</text>
+  </g>
+
+  <!-- boxes: green = correct chunk -->
+  <g stroke-width="2" fill="#dcfce7" stroke="#16a34a">
+    <rect x="135" y="85" width="110" height="38" rx="10"/><rect x="265" y="135" width="110" height="38" rx="10"/>
+  </g>
+  <g stroke-width="2" fill="#fee2e2" stroke="#dc2626">
+    <rect x="265" y="85" width="110" height="38" rx="10"/><rect x="395" y="85" width="110" height="38" rx="10"/>
+    <rect x="135" y="135" width="110" height="38" rx="10"/><rect x="395" y="135" width="110" height="38" rx="10"/>
+    <rect x="135" y="185" width="110" height="38" rx="10"/><rect x="265" y="185" width="110" height="38" rx="10"/><rect x="395" y="185" width="110" height="38" rx="10"/>
+  </g>
+  <g font-size="14" text-anchor="middle" fill="#14532d">
+    <text x="190" y="109">correct</text><text x="320" y="159">correct</text>
+  </g>
+  <g font-size="14" text-anchor="middle" fill="#991b1b">
+    <text x="320" y="109">other</text><text x="450" y="109">other</text><text x="190" y="159">other</text><text x="450" y="159">other</text>
+    <text x="190" y="209">other</text><text x="320" y="209">other</text><text x="450" y="209">other</text>
+  </g>
+
+  <g font-size="15" text-anchor="middle" fill="#0f172a">
+    <text x="580" y="110">1</text><text x="650" y="110">1</text><text x="730" y="110">1.0</text>
+    <text x="580" y="160">0</text><text x="650" y="160">1</text><text x="730" y="160">0.5</text>
+    <text x="580" y="210">0</text><text x="650" y="210">0</text><text x="730" y="210">0</text>
+  </g>
+
+  <rect x="30" y="245" width="740" height="75" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="400" y="273" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">Average the columns: Hit@1 = 0.33, Hit@3 = 0.67, MRR = 0.50</text>
+  <text x="400" y="300" text-anchor="middle" font-size="14" fill="#1e3a8a">MRR (mean reciprocal rank) rewards putting the right chunk near the top.</text>
+</svg>

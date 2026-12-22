@@ -4,6 +4,7 @@
 
 ```bash
 npm init -y
+npm pkg set type=module   # the scripts use ES modules (top-level await)
 npm i @anthropic-ai/sdk zod tsx
 # PowerShell:  $env:ANTHROPIC_API_KEY = "sk-ant-..."
 ```
