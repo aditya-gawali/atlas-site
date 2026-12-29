@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  </defs>
+  <rect width="800" height="420" fill="#f8fafc"/>
+  <text x="400" y="28" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Project 3 architecture</text>
+  <rect x="250" y="45" width="300" height="44" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <rect x="100" y="120" width="600" height="56" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <rect x="100" y="210" width="180" height="70" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <rect x="310" y="210" width="180" height="70" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <rect x="520" y="210" width="180" height="70" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <rect x="100" y="315" width="380" height="50" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <rect x="520" y="315" width="180" height="50" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <g font-size="14" text-anchor="middle" fill="#0f172a">
+    <text x="400" y="72">Browser, or an MCP client</text>
+    <text x="400" y="143">Gate: sign-in, origin check, rate limit, plan limit</text><text x="400" y="164">input guardrail, redaction, logging</text>
+    <text x="190" y="238">Agent</text><text x="190" y="262">tools by role</text>
+    <text x="400" y="238">RAG</text><text x="400" y="262">tenant filtered</text>
+    <text x="610" y="238">Billing</text><text x="610" y="262">signed webhooks</text>
+    <text x="290" y="345">SQLite: users, orgs, chunks, chats, usage, events</text>
+    <text x="610" y="345">Gemini, Stripe</text>
+  </g>
+  <g stroke="#475569" stroke-width="2.5" marker-end="url(#arr)">
+    <line x1="400" y1="89" x2="400" y2="118"/><line x1="190" y1="176" x2="190" y2="208"/><line x1="400" y1="176" x2="400" y2="208"/><line x1="610" y1="176" x2="610" y2="208"/>
+    <line x1="190" y1="280" x2="190" y2="313"/><line x1="400" y1="280" x2="400" y2="313"/><line x1="610" y1="280" x2="610" y2="313"/>
+  </g>
+  <text x="400" y="400" text-anchor="middle" font-size="14" fill="#334155">Every request passes the gate before any model or data access.</text>
+</svg>

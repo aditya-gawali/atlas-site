@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  </defs>
+  <rect width="800" height="330" fill="#f8fafc"/>
+  <text x="400" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">LoRA: train a small add-on, not the whole model</text>
+  <rect x="40" y="90" width="120" height="50" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <rect x="270" y="60" width="240" height="110" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <rect x="270" y="215" width="100" height="50" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <rect x="410" y="215" width="100" height="50" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <rect x="640" y="90" width="120" height="50" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <g font-size="14" text-anchor="middle" fill="#0f172a">
+    <text x="100" y="120">input</text><text x="390" y="105">Original weights W</text><text x="390" y="128">FROZEN</text><text x="390" y="148">(4-bit in QLoRA)</text>
+    <text x="320" y="245">A (train)</text><text x="460" y="245">B (train)</text><text x="700" y="120">output</text>
+  </g>
+  <g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)">
+    <line x1="160" y1="115" x2="268" y2="115"/><line x1="510" y1="115" x2="638" y2="115"/>
+    <path d="M100,140 L100,240 L268,240"/><line x1="370" y1="240" x2="408" y2="240"/><path d="M510,240 L700,240 L700,142"/>
+  </g>
+  <text x="400" y="305" text-anchor="middle" font-size="14" fill="#334155">A and B are two thin matrices. Saving them gives a small "adapter" file.</text>
+</svg>

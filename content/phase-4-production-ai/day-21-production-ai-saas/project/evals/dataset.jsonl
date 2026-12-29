@@ -1,0 +1,5 @@
+{"question": "How many days of annual leave do employees get?", "file": "leave-policy.md", "expect": "24"}
+{"question": "How many leave days can be carried over?", "file": "leave-policy.md", "expect": "8"}
+{"question": "What is the hotel limit per night in a metro city?", "file": "expense-policy.md", "expect": "8,000"}
+{"question": "Which teams must approve working abroad for more than 14 days?", "file": "remote-work.md", "expect": "Legal"}
+{"question": "What is the company's policy on bringing pets to the office?", "file": null, "expect": "don't know"}

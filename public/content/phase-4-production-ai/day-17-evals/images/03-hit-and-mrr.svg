@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="800" height="330" fill="#f8fafc"/>
+  <text x="400" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Hit@3 and MRR on three example questions</text>
+  <g font-size="14" fill="#334155">
+    <text x="250" y="65" text-anchor="middle">rank 1</text><text x="340" y="65" text-anchor="middle">rank 2</text><text x="430" y="65" text-anchor="middle">rank 3</text>
+    <text x="555" y="65" text-anchor="middle">Hit@3</text><text x="690" y="65" text-anchor="middle">1 / rank</text>
+    <text x="50" y="105">Question A</text><text x="50" y="165">Question B</text><text x="50" y="225">Question C</text>
+  </g>
+  <g fill="#dcfce7" stroke="#16a34a" stroke-width="2">
+    <rect x="210" y="80" width="80" height="40" rx="10"/><rect x="390" y="140" width="80" height="40" rx="10"/>
+  </g>
+  <g fill="#fee2e2" stroke="#dc2626" stroke-width="2">
+    <rect x="300" y="80" width="80" height="40" rx="10"/><rect x="390" y="80" width="80" height="40" rx="10"/>
+    <rect x="210" y="140" width="80" height="40" rx="10"/><rect x="300" y="140" width="80" height="40" rx="10"/>
+    <rect x="210" y="200" width="80" height="40" rx="10"/><rect x="300" y="200" width="80" height="40" rx="10"/><rect x="390" y="200" width="80" height="40" rx="10"/>
+  </g>
+  <g font-size="14" text-anchor="middle" fill="#0f172a">
+    <text x="250" y="105">right</text><text x="430" y="165">right</text>
+    <text x="555" y="105">1</text><text x="555" y="165">1</text><text x="555" y="225">0</text>
+    <text x="690" y="105">1.00</text><text x="690" y="165">0.33</text><text x="690" y="225">0.00</text>
+    <text x="555" y="272" font-weight="700">mean 0.67</text><text x="690" y="272" font-weight="700">MRR 0.44</text>
+  </g>
+  <text x="400" y="312" text-anchor="middle" font-size="14" fill="#334155">Hit@k asks "was it there?". MRR also rewards putting it near the top.</text>
+</svg>

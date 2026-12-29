@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" font-family="Segoe UI, Arial, sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="800" height="300" fill="#f8fafc"/>
+  <text x="400" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#0f172a">Where today's telemetry goes</text>
+  <g stroke-width="2">
+    <rect x="20" y="115" width="170" height="70" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+    <rect x="260" y="60" width="220" height="70" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+    <rect x="260" y="180" width="220" height="70" rx="10" fill="#ede9fe" stroke="#7c3aed"/>
+    <rect x="560" y="60" width="220" height="70" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+    <rect x="560" y="180" width="220" height="70" rx="10" fill="#ede9fe" stroke="#7c3aed"/>
+  </g>
+  <g font-size="15" text-anchor="middle" fill="#0f172a">
+    <text x="105" y="146">Your app</text><text x="105" y="168" font-size="14">LLM + tools</text>
+    <text x="370" y="91">Lifecycle callbacks</text><text x="370" y="113" font-size="14">always on</text>
+    <text x="370" y="211">OpenTelemetry spans</text><text x="370" y="233" font-size="14">if keys are set</text>
+    <text x="670" y="91">traces.jsonl</text><text x="670" y="113" font-size="14">npm run report</text>
+    <text x="670" y="211">Langfuse</text><text x="670" y="233" font-size="14">traces and dashboards</text>
+  </g>
+  <g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#a)"><path d="M190 135L258 100"/><path d="M190 165L258 210"/><path d="M480 95H558"/><path d="M480 215H558"/></g>
+  <text x="400" y="284" text-anchor="middle" font-size="14" fill="#475569">Send metadata by default; send content only when you are allowed to.</text>
+</svg>

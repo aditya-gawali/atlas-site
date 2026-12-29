@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="800" height="330" fill="#f8fafc"/>
+  <text x="400" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Three ways to change what a model does</text>
+  <rect x="30" y="60" width="230" height="220" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <rect x="285" y="60" width="230" height="220" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <rect x="540" y="60" width="230" height="220" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <g font-size="17" font-weight="700" text-anchor="middle" fill="#0f172a">
+    <text x="145" y="95">Prompting</text><text x="400" y="95">RAG</text><text x="655" y="95">Fine-tuning</text>
+  </g>
+  <g font-size="14" text-anchor="middle" fill="#0f172a">
+    <text x="145" y="135">Changes: instructions</text><text x="145" y="175">Best for: behaviour</text><text x="145" y="195">you can describe</text><text x="145" y="240">Update: seconds</text>
+    <text x="400" y="135">Changes: context</text><text x="400" y="175">Best for: facts that</text><text x="400" y="195">are private or change</text><text x="400" y="240">Update: re-index docs</text>
+    <text x="655" y="135">Changes: weights</text><text x="655" y="175">Best for: consistent</text><text x="655" y="195">style or format</text><text x="655" y="240">Update: train again</text>
+  </g>
+  <text x="400" y="310" text-anchor="middle" font-size="14" fill="#334155">Try them left to right. They can be combined.</text>
+</svg>

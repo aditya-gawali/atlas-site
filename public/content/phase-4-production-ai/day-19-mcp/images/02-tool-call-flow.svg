@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  </defs>
+  <rect width="800" height="420" fill="#f8fafc"/>
+  <text x="400" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">From question to tool result</text>
+  <rect x="60" y="50" width="160" height="40" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <rect x="320" y="50" width="160" height="40" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <rect x="580" y="50" width="160" height="40" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <g font-size="15" text-anchor="middle" fill="#0f172a">
+    <text x="140" y="75">LLM</text><text x="400" y="75">Host + client</text><text x="660" y="75">MCP server</text>
+  </g>
+  <g stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4">
+    <line x1="140" y1="90" x2="140" y2="380"/><line x1="400" y1="90" x2="400" y2="380"/><line x1="660" y1="90" x2="660" y2="380"/>
+  </g>
+  <g stroke="#475569" stroke-width="2" marker-end="url(#arr)">
+    <line x1="400" y1="125" x2="658" y2="125"/><line x1="660" y1="160" x2="402" y2="160"/>
+    <line x1="400" y1="195" x2="142" y2="195"/><line x1="140" y1="235" x2="398" y2="235"/>
+    <line x1="400" y1="300" x2="658" y2="300"/><line x1="660" y1="335" x2="402" y2="335"/>
+    <line x1="400" y1="370" x2="142" y2="370"/>
+  </g>
+  <rect x="300" y="248" width="200" height="34" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <g font-size="14" text-anchor="middle" fill="#334155">
+    <text x="530" y="118">1. tools/list</text><text x="530" y="153">names + input schemas</text>
+    <text x="270" y="188">2. question + tool list</text><text x="270" y="228">3. "call search_docs"</text>
+    <text x="400" y="270" fill="#0f172a">4. user approves?</text>
+    <text x="530" y="293">5. tools/call</text><text x="530" y="328">content / isError</text>
+    <text x="270" y="363">6. result, then answer</text>
+    <text x="400" y="405">The model only asks. Your code and the server decide whether it runs.</text>
+  </g>
+</svg>

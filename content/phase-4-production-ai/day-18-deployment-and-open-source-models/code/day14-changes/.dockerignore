@@ -1,0 +1,18 @@
+# Secrets must never enter the build context
+.env
+.env.*
+!.env.example
+*.pem
+
+# Local data
+*.db
+*.db-*
+
+# Rebuilt inside the image
+node_modules
+.next
+
+.git
+npm-debug.log
+Dockerfile
+compose.yaml

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="800" height="320" fill="#f8fafc"/>
+  <text x="400" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#0f172a">Averages hide slow requests (10 example requests, seconds)</text>
+  <path d="M60 250H760" stroke="#475569" stroke-width="2"/>
+  <g fill="#dbeafe" stroke="#2563eb">
+    <rect x="80" y="230" width="45" height="20"/><rect x="145" y="228" width="45" height="22"/><rect x="210" y="230" width="45" height="20"/><rect x="275" y="226" width="45" height="24"/><rect x="340" y="230" width="45" height="20"/>
+    <rect x="405" y="228" width="45" height="22"/><rect x="470" y="230" width="45" height="20"/><rect x="535" y="226" width="45" height="24"/><rect x="600" y="228" width="45" height="22"/>
+  </g>
+  <rect x="665" y="70" width="45" height="180" fill="#fee2e2" stroke="#dc2626"/>
+  <g font-size="14" text-anchor="middle" fill="#0f172a">
+    <text x="102" y="268">1.0</text><text x="167" y="268">1.1</text><text x="232" y="268">1.0</text><text x="297" y="268">1.2</text><text x="362" y="268">1.0</text>
+    <text x="427" y="268">1.1</text><text x="492" y="268">1.0</text><text x="557" y="268">1.2</text><text x="622" y="268">1.1</text><text x="687" y="268">9.0</text>
+  </g>
+  <text x="80" y="90" font-size="15" fill="#2563eb">p50 (typical) = 1.1 s</text>
+  <text x="80" y="118" font-size="15" fill="#d97706">average = 1.87 s (describes nobody)</text>
+  <text x="80" y="146" font-size="15" fill="#dc2626">p95 (slow tail) = 9.0 s</text>
+  <text x="400" y="302" text-anchor="middle" font-size="14" fill="#475569">Watch p50 and p95 together.</text>
+</svg>

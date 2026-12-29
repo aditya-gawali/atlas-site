@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" font-family="Segoe UI, Arial, sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="800" height="340" fill="#f8fafc"/>
+  <text x="400" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#0f172a">Guardrails work in layers</text>
+  <g stroke-width="2">
+    <rect x="20" y="90" width="130" height="70" rx="10" fill="#f1f5f9" stroke="#64748b"/>
+    <rect x="180" y="90" width="130" height="70" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+    <rect x="340" y="90" width="130" height="70" rx="10" fill="#ede9fe" stroke="#7c3aed"/>
+    <rect x="500" y="90" width="130" height="70" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+    <rect x="660" y="90" width="120" height="70" rx="10" fill="#f1f5f9" stroke="#64748b"/>
+    <rect x="340" y="220" width="130" height="70" rx="10" fill="#fef3c7" stroke="#d97706"/>
+  </g>
+  <g font-size="15" text-anchor="middle" fill="#0f172a">
+    <text x="85" y="130">User</text>
+    <text x="245" y="120">Input check</text><text x="245" y="142" font-size="14">size, injection</text>
+    <text x="405" y="120">Model</text><text x="405" y="142" font-size="14">clear rules</text>
+    <text x="565" y="120">Output check</text><text x="565" y="142" font-size="14">leaks, links</text>
+    <text x="720" y="130">Answer</text>
+    <text x="405" y="250">Tools</text><text x="405" y="272" font-size="14">allowlist, approval</text>
+  </g>
+  <g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M150 125H178"/><path d="M310 125H338"/><path d="M470 125H498"/><path d="M630 125H658"/>
+    <path d="M385 160V218"/><path d="M425 220V162"/>
+  </g>
+  <text x="400" y="322" text-anchor="middle" font-size="14" fill="#dc2626">No single layer is perfect. Assume one will fail and limit the damage.</text>
+</svg>

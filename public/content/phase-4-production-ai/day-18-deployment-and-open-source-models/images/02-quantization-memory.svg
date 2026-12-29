@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="800" height="320" fill="#f8fafc"/>
+  <text x="400" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Weight memory for an 8 billion parameter model</text>
+  <g font-size="14" fill="#0f172a">
+    <text x="40" y="85">16-bit</text><text x="40" y="140">8-bit</text><text x="40" y="195">4-bit</text>
+  </g>
+  <rect x="130" y="62" width="560" height="36" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <rect x="130" y="117" width="280" height="36" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <rect x="130" y="172" width="140" height="36" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <g font-size="14" fill="#0f172a">
+    <text x="702" y="85">16 GB</text><text x="422" y="140">8 GB</text><text x="282" y="195">4 GB</text>
+  </g>
+  <rect x="40" y="235" width="720" height="44" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="400" y="262" text-anchor="middle" font-size="14" fill="#0f172a">Then add the KV cache (grows with context and users) and runtime overhead.</text>
+  <text x="400" y="306" text-anchor="middle" font-size="14" fill="#334155">Calculated as parameters × bits ÷ 8. Fewer bits: smaller and often faster, some quality lost.</text>
+</svg>
