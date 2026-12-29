@@ -5,6 +5,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ## [Unreleased]
 
+### Fixed
+- Links from a lesson to a day in another phase now open that lesson instead of the home page
+
 ## [0.3.0] - 2026-12-29
 
 Phase 4 (Production AI), Days 15–21.

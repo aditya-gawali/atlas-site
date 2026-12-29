@@ -37,6 +37,12 @@ export function prepareMarkdown(md: string, phase: string, day: string): string 
     (_m, folder: string, kind: string) =>
       `](/${phase}/${folder.toLowerCase()}/${kind === "flashcards" ? "flashcards/" : ""})`,
   );
+  // Days in another phase: ../../Phase-N-Name/Day-XX-Name/notes.md (must run before the "../../" fallback)
+  s = s.replace(
+    /\]\(\.\.\/\.\.\/(Phase-\d+-[^/)]+)\/(Day-\d+-[^/)]+)\/(notes|flashcards)\.md\)/g,
+    (_m, otherPhase: string, folder: string, kind: string) =>
+      `](/${otherPhase.toLowerCase()}/${folder.toLowerCase()}/${kind === "flashcards" ? "flashcards/" : ""})`,
+  );
   s = s.replace(/\]\(flashcards\.md\)/g, "](flashcards/)");
   s = s.replace(/\]\((?:code|project)\/[^)]*\)/g, "](#code)");
   s = s.replace(/\]\(\.\.\/\.\.\/[^)]*\)/g, "](/)");
