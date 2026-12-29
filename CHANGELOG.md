@@ -5,6 +5,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-29
+
+Phase 4 (Production AI), Days 15–21.
+
 - Added Day 15: AI Security and Guardrails
 - Added Day 16: Observability and Monitoring
 - Added Day 17: Evals (AI Evaluation)
