@@ -11,6 +11,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 - Added Day 08: RAG Fundamentals
 - Added Day 09: Advanced RAG
 - Added Day 10: AI Workflow Patterns
+- Added Day 11: Frameworks: LangChain JS
+- Added Day 12: LangGraph
+- Added Day 13: Vercel AI SDK
+- Added Day 14: Phase 3 Project: AI Knowledge Base + Research Agent
 
 ## [0.1.0]
 
