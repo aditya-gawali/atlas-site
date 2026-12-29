@@ -1,0 +1,9 @@
+# Python 3.11+. Versions are minimums; check the Hugging Face docs if something breaks.
+torch>=2.6
+transformers>=5.0,!=5.25.0
+datasets>=4.7.0
+accelerate>=1.12.0
+peft>=0.18.0
+trl>=1.21
+# Only for QLoRA on a supported GPU:
+# bitsandbytes

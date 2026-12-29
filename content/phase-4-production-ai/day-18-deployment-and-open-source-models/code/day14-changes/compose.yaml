@@ -1,0 +1,35 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:3000:3000" # this machine only: the app has no login yet
+    env_file: .env # read when the container starts, never stored in the image
+    environment:
+      DB_PATH: ${APP_DB_PATH:-/data/knowledge.db}
+      # "localhost" inside a container is the container itself, so use the service name.
+      OLLAMA_BASE_URL: ${DOCKER_OLLAMA_BASE_URL:-http://ollama:11434/v1}
+    volumes:
+      - appdata:/data
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:0.40.26 # pinned; check Docker Hub for a newer tag
+    profiles: [local] # starts only with: docker compose --profile local up
+    environment:
+      OLLAMA_CONTEXT_LENGTH: "16384"
+    volumes:
+      - ollama:/root/.ollama # keeps downloaded models between restarts
+    restart: unless-stopped
+    # No "ports": Ollama has no authentication, so only the app can reach it.
+    # NVIDIA GPU (needs the NVIDIA Container Toolkit): uncomment.
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+volumes:
+  appdata:
+  ollama:

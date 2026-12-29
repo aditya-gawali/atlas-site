@@ -1,0 +1,22 @@
+{
+  "name": "day-15-security-guardrails",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "ask": "tsx secureAsk.ts",
+    "test": "tsx attacks.ts",
+    "test:live": "tsx attacks.ts --live"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "^4.0.149",
+    "ai": "^7.1.22",
+    "dotenv": "^16.4.7",
+    "zod": "^4.1.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.2"
+  }
+}

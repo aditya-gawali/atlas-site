@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="800" height="320" fill="#f8fafc"/>
+  <text x="400" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#0f172a">One trace, several spans (example numbers)</text>
+  <text x="20" y="62" font-size="14" fill="#475569">0 s</text><text x="760" y="62" font-size="14" text-anchor="end" fill="#475569">3.0 s</text>
+  <path d="M230 57H725" stroke="#94a3b8"/>
+  <g stroke-width="2">
+    <rect x="20" y="75" width="760" height="40" rx="10" fill="#f1f5f9" stroke="#64748b"/>
+    <rect x="60" y="130" width="240" height="40" rx="10" fill="#ede9fe" stroke="#7c3aed"/>
+    <rect x="300" y="185" width="230" height="40" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <rect x="530" y="240" width="250" height="40" rx="10" fill="#ede9fe" stroke="#7c3aed"/>
+  </g>
+  <g font-size="14" fill="#0f172a">
+    <text x="35" y="100">trace: chat request  (3.0 s)</text>
+    <text x="75" y="155">LLM call 1: 0.9 s, 850 tokens</text>
+    <text x="315" y="210">tool: search  0.9 s</text>
+    <text x="545" y="265">LLM call 2: 1.2 s, 1400 tokens</text>
+  </g>
+  <text x="400" y="306" text-anchor="middle" font-size="14" fill="#475569">The tree shows where the time and the tokens went.</text>
+</svg>

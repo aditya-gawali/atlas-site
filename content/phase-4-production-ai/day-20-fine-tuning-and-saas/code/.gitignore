@@ -1,0 +1,9 @@
+node_modules/
+.env
+*.db
+*.db-journal
+*.db-wal
+.venv/
+__pycache__/
+lora/output/
+finetune/predictions-*.jsonl

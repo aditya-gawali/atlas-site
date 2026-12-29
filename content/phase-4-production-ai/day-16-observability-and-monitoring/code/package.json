@@ -1,0 +1,26 @@
+{
+  "name": "day-16-observability",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.15.0" },
+  "scripts": {
+    "start": "tsx app.ts",
+    "report": "tsx report.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "^4.0.149",
+    "@langfuse/otel": "^6.3.0",
+    "@langfuse/tracing": "^6.3.0",
+    "@langfuse/vercel-ai-sdk": "^6.3.0",
+    "@opentelemetry/api": "^1.9.0",
+    "@opentelemetry/sdk-node": ">=0.202.0 <0.300.0",
+    "ai": "^7.1.22",
+    "dotenv": "^16.4.7",
+    "zod": "^4.1.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.2"
+  }
+}

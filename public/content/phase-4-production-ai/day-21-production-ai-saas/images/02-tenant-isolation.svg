@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="800" height="300" fill="#f8fafc"/>
+  <text x="400" y="28" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Who can read what</text>
+  <rect x="30" y="50" width="360" height="200" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <rect x="410" y="50" width="360" height="200" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <g font-size="16" font-weight="700" text-anchor="middle" fill="#0f172a"><text x="210" y="78">Workspace A</text><text x="590" y="78">Workspace B</text></g>
+  <g fill="#ffffff" stroke="#475569" stroke-width="1.5">
+    <rect x="50" y="95" width="320" height="40" rx="8"/><rect x="50" y="145" width="150" height="40" rx="8"/><rect x="220" y="145" width="150" height="40" rx="8"/>
+    <rect x="430" y="95" width="320" height="40" rx="8"/><rect x="430" y="145" width="320" height="40" rx="8"/>
+  </g>
+  <g font-size="14" text-anchor="middle" fill="#0f172a">
+    <text x="210" y="120">Shared docs: everyone in A</text><text x="125" y="170">Alice private</text><text x="295" y="170">Bo private</text>
+    <text x="590" y="120">Shared docs: everyone in B</text><text x="590" y="170">Private docs: their owner only</text>
+    <text x="210" y="225">Nothing from B is ever searched</text><text x="590" y="225">Nothing from A is ever searched</text>
+  </g>
+  <text x="400" y="280" text-anchor="middle" font-size="14" fill="#334155">The filter is in the database query, not in the prompt.</text>
+</svg>
