@@ -5,6 +5,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-29
+
+Phase 3 (AI Systems), Days 5–14.
+
 - Added Day 05: Structured Outputs and Tool Calling
 - Added Day 06: Agent Fundamentals
 - Added Day 07: Agent Memory
