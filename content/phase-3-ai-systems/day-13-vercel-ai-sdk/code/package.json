@@ -1,0 +1,23 @@
+{
+  "name": "day-13-ai-sdk-chat",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "dev": "next dev", "build": "next build" },
+  "dependencies": {
+    "@ai-sdk/google": "^4.0.148",
+    "@ai-sdk/react": "^4.0.213",
+    "ai": "^7.1.17",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.1.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.7.0"
+  }
+}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 390" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="800" height="390" fill="#f8fafc"/>
+  <text x="400" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Your Day 8 code and its LangChain part</text>
+  <g font-size="15" font-weight="700" text-anchor="middle" fill="#334155">
+    <text x="110" y="62">Stage</text><text x="340" y="62">Day 8 (by hand)</text><text x="630" y="62">Day 11 (LangChain)</text>
+  </g>
+  <g fill="#fef3c7" stroke="#d97706" stroke-width="1.5">
+    <rect x="30" y="75" width="160" height="42" rx="8"/><rect x="30" y="127" width="160" height="42" rx="8"/><rect x="30" y="179" width="160" height="42" rx="8"/><rect x="30" y="231" width="160" height="42" rx="8"/><rect x="30" y="283" width="160" height="42" rx="8"/><rect x="30" y="335" width="160" height="42" rx="8"/>
+  </g>
+  <g fill="#dbeafe" stroke="#2563eb" stroke-width="1.5">
+    <rect x="210" y="75" width="260" height="42" rx="8"/><rect x="210" y="127" width="260" height="42" rx="8"/><rect x="210" y="179" width="260" height="42" rx="8"/><rect x="210" y="231" width="260" height="42" rx="8"/><rect x="210" y="283" width="260" height="42" rx="8"/><rect x="210" y="335" width="260" height="42" rx="8"/>
+  </g>
+  <g fill="#dcfce7" stroke="#16a34a" stroke-width="1.5">
+    <rect x="490" y="75" width="280" height="42" rx="8"/><rect x="490" y="127" width="280" height="42" rx="8"/><rect x="490" y="179" width="280" height="42" rx="8"/><rect x="490" y="231" width="280" height="42" rx="8"/><rect x="490" y="283" width="280" height="42" rx="8"/><rect x="490" y="335" width="280" height="42" rx="8"/>
+  </g>
+  <g font-size="14" text-anchor="middle" fill="#0f172a">
+    <text x="110" y="101">Load</text><text x="340" y="101">readFileSync loop</text><text x="630" y="101">Document</text>
+    <text x="110" y="153">Chunk</text><text x="340" y="153">chunker.ts</text><text x="630" y="153">RecursiveCharacterTextSplitter</text>
+    <text x="110" y="205">Embed</text><text x="340" y="205">embeddings.ts</text><text x="630" y="205">GoogleGenerativeAIEmbeddings</text>
+    <text x="110" y="257">Store</text><text x="340" y="257">vector-store.ts (SQLite)</text><text x="630" y="257">MemoryVectorStore</text>
+    <text x="110" y="309">Retrieve</text><text x="340" y="309">cosine + sort</text><text x="630" y="309">similaritySearchWithScore</text>
+    <text x="110" y="361">Generate</text><text x="340" y="361">generateContent</text><text x="630" y="361">prompt.pipe(model).pipe(parser)</text>
+  </g>
+</svg>

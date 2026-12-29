@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  </defs>
+  <rect width="800" height="320" fill="#f8fafc"/>
+  <text x="400" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Client and server responsibilities</text>
+  <rect x="20" y="55" width="230" height="240" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <rect x="290" y="55" width="250" height="240" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <rect x="600" y="55" width="180" height="240" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <g font-size="16" font-weight="700" text-anchor="middle" fill="#0f172a">
+    <text x="135" y="82">Browser (client)</text><text x="415" y="82">API route (server)</text><text x="690" y="82">Provider</text>
+  </g>
+  <g font-size="14" text-anchor="middle" fill="#0f172a">
+    <text x="135" y="120">AI SDK UI: useChat</text><text x="135" y="150">shows message parts</text><text x="135" y="180">input, stop button</text><text x="135" y="210">asks user to approve</text><text x="135" y="260">No secrets here</text>
+    <text x="415" y="120">AI SDK Core: streamText</text><text x="415" y="150">holds the API key</text><text x="415" y="180">runs tools and RAG</text><text x="415" y="210">checks permissions</text><text x="415" y="260">Validates every request</text>
+    <text x="690" y="140">Gemini</text><text x="690" y="170">generates tokens</text><text x="690" y="200">requests tools</text>
+  </g>
+  <g stroke="#475569" stroke-width="2.5" marker-end="url(#arr)">
+    <line x1="250" y1="130" x2="288" y2="130"/><line x1="290" y1="230" x2="252" y2="230"/><line x1="540" y1="130" x2="598" y2="130"/><line x1="600" y1="230" x2="542" y2="230"/>
+  </g>
+</svg>

@@ -14,8 +14,10 @@
 | 8 | RAG Fundamentals | [notes](Day-08-RAG-Fundamentals/notes.md) | [cards](Day-08-RAG-Fundamentals/flashcards.md) | [code](Day-08-RAG-Fundamentals/code/README.md) |
 | 9 | Advanced RAG | [notes](Day-09-Advanced-RAG/notes.md) | [cards](Day-09-Advanced-RAG/flashcards.md) | [code](Day-09-Advanced-RAG/code/README.md) |
 | 10 | AI Workflow Patterns | [notes](Day-10-AI-Workflow-Patterns/notes.md) | [cards](Day-10-AI-Workflow-Patterns/flashcards.md) | [code](Day-10-AI-Workflow-Patterns/code/README.md) |
-
-Days 11–14 will be added as they are generated.
+| 11 | Frameworks: LangChain JS | [notes](Day-11-LangChain-JS/notes.md) | [cards](Day-11-LangChain-JS/flashcards.md) | [code](Day-11-LangChain-JS/code/README.md) |
+| 12 | LangGraph | [notes](Day-12-LangGraph/notes.md) | [cards](Day-12-LangGraph/flashcards.md) | [code](Day-12-LangGraph/code/README.md) |
+| 13 | Vercel AI SDK | [notes](Day-13-Vercel-AI-SDK/notes.md) | [cards](Day-13-Vercel-AI-SDK/flashcards.md) | [code](Day-13-Vercel-AI-SDK/code/README.md) |
+| 14 | Project 2: Knowledge Base + Research Agent | [notes](Day-14-Knowledge-Research-Agent/notes.md) | [cards](Day-14-Knowledge-Research-Agent/flashcards.md) | [project](Day-14-Knowledge-Research-Agent/project/README.md) |
 
 ## How each day folder is organised
 
