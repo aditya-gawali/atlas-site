@@ -5,6 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-30
+
+### Changed
+- Home page: the "Pick up where you left off" days are now a slider with arrows instead of a full grid
+
 ## [0.3.1] - 2026-12-29
 
 ### Fixed
