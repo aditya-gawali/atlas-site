@@ -104,12 +104,13 @@ function buildDay(phaseSlug: string, slug: string): DayMeta {
 export function getPhases(): PhaseMeta[] {
   return dirs(CONTENT_DIR)
     .sort()
-    .map((slug) => {
+    .map((slug, index) => {
       const readme = existsSync(join(CONTENT_DIR, slug, "README.md"))
         ? read(join(CONTENT_DIR, slug, "README.md"))
         : "";
       const h1 = /^#\s+(.+)$/m.exec(readme)?.[1] ?? slug;
-      const number = Number(/phase\D*(\d+)/i.exec(slug)?.[1] ?? 0);
+      // Shown as 1, 2, 3 in the UI. Folder names and URLs keep the roadmap numbers (phase-2-…).
+      const number = index + 1;
       const title = plainText(h1)
         .replace(/^Phase\s*\d+\s*[—–-]\s*/i, "")
         .replace(/\s*\(.*\)\s*$/, "");
