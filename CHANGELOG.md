@@ -5,6 +5,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-31
+
 ### Changed
 
 - Phases are shown as Phase 1–3 (folder names and URLs are unchanged).
