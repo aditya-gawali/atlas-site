@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getPhases, type DayMeta } from "@/lib/content";
 import DayGrid, { type DayCardData } from "@/components/DayGrid";
+import PhasePaths, { type PhasePath } from "@/components/PhasePaths";
 
 function categoryOf(d: DayMeta): string {
   if (/project/i.test(d.title)) return "Project";
@@ -32,6 +33,27 @@ export default function Home() {
       phaseLabel: `Phase ${p.number}`,
     })),
   );
+
+  const paths: PhasePath[] = phases.map((p) => ({
+    slug: p.slug,
+    number: p.number,
+    title: p.title,
+    objective: p.objective,
+    sections: p.days.reduce((n, d) => n + d.headings.filter((h) => h.level === 2).length, 0),
+    cards: p.days.reduce((n, d) => n + d.cardCount, 0),
+    days: p.days.map((d) => ({
+      slug: d.slug,
+      number: d.number,
+      title: d.title,
+      minutes: d.minutes,
+      cards: d.cardCount,
+      codeFiles: d.codeFileCount,
+      topics: d.headings
+        .filter((h) => h.level === 2 && /^\W*\d+\./u.test(h.text))
+        .slice(0, 3)
+        .map((h) => topicName(h.text)),
+    })),
+  }));
 
   return (
     <>
@@ -88,72 +110,7 @@ export default function Home() {
       </section>
 
       {/* ---------- Learning paths ---------- */}
-      {phases.map((p) => (
-        <section key={p.slug} id={p.slug} className="border-t border-line bg-band">
-          <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-accent-strong">Phase {p.number}</p>
-              <h2 className="mt-2 font-display text-4xl font-semibold leading-tight tracking-tight">{p.title}</h2>
-              <p className="mt-4 text-fg-2">{p.objective}</p>
-              <dl className="mt-8 grid grid-cols-3 gap-4 text-center">
-                {[
-                  [p.days.length, "Days"],
-                  [p.days.reduce((n, d) => n + d.headings.filter((h) => h.level === 2).length, 0), "Sections"],
-                  [p.days.reduce((n, d) => n + d.cardCount, 0), "Flashcards"],
-                ].map(([n, label]) => (
-                  <div key={label} className="rounded-xl border border-line bg-raised p-3">
-                    <dt className="sr-only">{label}</dt>
-                    <dd className="text-2xl font-bold">{n}</dd>
-                    <p className="text-xs text-muted">{label}</p>
-                  </div>
-                ))}
-              </dl>
-              <ul className="mt-8 space-y-3 text-sm">
-                {[
-                  ["Why before what", "every idea explained from first principles"],
-                  ["A diagram at every step", "complex ideas broken into small parts"],
-                  ["Learn, then build", "hands-on code and a project to apply it"],
-                ].map(([t, s]) => (
-                  <li key={t} className="flex gap-3">
-                    <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-secondary" aria-hidden />
-                    <span><strong className="text-fg">{t}</strong> <span className="text-fg-2">{s}</span></span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-muted">The learning path</p>
-              <ol className="mt-4 space-y-3">
-                {p.days.map((d) => {
-                  const topics = d.headings
-                    .filter((h) => h.level === 2 && /^\W*\d+\./u.test(h.text))
-                    .slice(0, 3)
-                    .map((h) => topicName(h.text));
-                  return (
-                    <li key={d.slug}>
-                      <Link
-                        href={`/${p.slug}/${d.slug}/`}
-                        className="group flex gap-5 rounded-2xl border border-line bg-raised p-5 transition hover:border-accent"
-                      >
-                        <span className="font-mono text-2xl font-semibold text-accent">{String(d.number).padStart(2, "0")}</span>
-                        <span className="min-w-0 flex-1">
-                          <span className="block text-lg font-semibold group-hover:text-accent-strong">{d.title}</span>
-                          {topics.length > 0 && <span className="mt-1 block text-sm text-fg-2">{topics.join(" · ")}</span>}
-                          <span className="mt-2 block text-xs text-muted">
-                            {d.minutes} min read · {d.cardCount} flashcards{d.codeFileCount ? ` · ${d.codeFileCount} code files` : ""}
-                          </span>
-                        </span>
-                        <span aria-hidden className="self-center text-xl text-muted group-hover:text-accent">→</span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ol>
-            </div>
-          </div>
-        </section>
-      ))}
+      <PhasePaths phases={paths} />
     </>
   );
 }

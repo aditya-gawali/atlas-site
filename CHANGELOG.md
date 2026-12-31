@@ -5,6 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ## [Unreleased]
 
+### Changed
+
+- Phases are shown as Phase 1–3 (folder names and URLs are unchanged).
+- Home page learning path has a phase sidebar and shows one phase at a time.
+
 ## [0.4.0] - 2026-12-30
 
 ### Changed
